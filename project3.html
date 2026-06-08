@@ -1,0 +1,617 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CNC NFR Evaluation & Analysis - Project 3</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #2874f0;
+            --secondary-color: #ff9f00;
+            --accent-color: #388e3c;
+            --text-primary: #2c3e50;
+            --text-secondary: #6c757d;
+            --bg-light: #f8f9fa;
+            --bg-white: #ffffff;
+            --border-color: #dee2e6;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--text-primary);
+            background: linear-gradient(135deg, #f5f7fa, #c3cfe2);
+        }
+
+        .hero-section {
+            background: linear-gradient(135deg, var(--primary-color), #1e40af);
+            color: white;
+            padding: 80px 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="grain" width="100" height="100" patternUnits="userSpaceOnUse"><circle cx="25" cy="25" r="1" fill="white" opacity="0.1"/><circle cx="75" cy="75" r="1" fill="white" opacity="0.1"/><circle cx="50" cy="10" r="0.5" fill="white" opacity="0.1"/></pattern></defs><rect width="100" height="100" fill="url(%23grain)"/></svg>');
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero-title {
+            font-size: 3.5rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .hero-subtitle {
+            font-size: 1.3rem;
+            opacity: 0.9;
+            margin-bottom: 2rem;
+        }
+
+        .section {
+            padding: 80px 0;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 1rem;
+            text-align: center;
+        }
+
+        .section-subtitle {
+            font-size: 1.1rem;
+            color: var(--text-secondary);
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .card {
+            border: none;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            background: var(--bg-white);
+            overflow: hidden;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+        }
+
+        .card-header {
+            background: linear-gradient(135deg, var(--primary-color), #1e40af);
+            color: white;
+            border: none;
+            padding: 1.5rem;
+        }
+
+        .metric-card {
+            background: linear-gradient(135deg, var(--accent-color), #2e7d32);
+            color: white;
+            border-radius: 15px;
+            padding: 2rem;
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .metric-value {
+            font-size: 3rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .metric-label {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+
+        .tech-stack {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .tech-item {
+            background: var(--bg-white);
+            border-radius: 12px;
+            padding: 2rem;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease;
+        }
+
+        .tech-item:hover {
+            transform: translateY(-5px);
+        }
+
+        .tech-icon {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, var(--primary-color), #1e40af);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.5rem;
+            color: white;
+            font-size: 2rem;
+        }
+
+        .comparison-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .comparison-card {
+            background: var(--bg-white);
+            border-radius: 15px;
+            padding: 2rem;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        .comparison-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1.5rem;
+            font-size: 1.5rem;
+            color: white;
+        }
+
+        .before-icon {
+            background: linear-gradient(135deg, #dc3545, #c82333);
+        }
+
+        .after-icon {
+            background: linear-gradient(135deg, var(--accent-color), #2e7d32);
+        }
+
+        .btn-back {
+            display: inline-block;
+            background: linear-gradient(135deg, var(--primary-color), #1e40af);
+            color: white;
+            padding: 1rem 2rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            box-shadow: 0 5px 15px rgba(40, 116, 240, 0.3);
+        }
+
+        .btn-back:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(40, 116, 240, 0.4);
+            color: white;
+        }
+
+        .impact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .impact-card {
+            background: var(--bg-white);
+            border-radius: 15px;
+            padding: 2rem;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease;
+        }
+
+        .impact-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .impact-value {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            margin-bottom: 0.5rem;
+        }
+
+        .impact-label {
+            font-size: 1.1rem;
+            color: var(--text-secondary);
+            margin-bottom: 1rem;
+        }
+
+        .conclusion-card {
+            background: linear-gradient(135deg, var(--primary-color), #1e40af);
+            color: white;
+            border-radius: 20px;
+            padding: 3rem;
+            text-align: center;
+            margin-top: 3rem;
+        }
+
+        .conclusion-card h2 {
+            margin-bottom: 2rem;
+        }
+
+        .conclusion-card .lead {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+        }
+
+        .conclusion-card .row {
+            margin-top: 2rem;
+        }
+
+        .conclusion-card h4 {
+            margin-bottom: 1rem;
+        }
+
+        .conclusion-card p {
+            opacity: 0.9;
+        }
+
+        @media (max-width: 768px) {
+            .hero-title {
+                font-size: 2.5rem;
+            }
+            
+            .section-title {
+                font-size: 2rem;
+            }
+            
+            .tech-stack {
+                grid-template-columns: 1fr;
+            }
+            
+            .comparison-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Hero Section -->
+    <section class="hero-section">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-8 mx-auto text-center hero-content">
+                    <h1 class="hero-title">
+                        <i class="fas fa-chart-line me-3"></i>
+                        CNC NFR Evaluation & Analysis
+                    </h1>
+                    <p class="hero-subtitle">
+                        Comprehensive Non-Functional Requirements evaluation for CNC 2.0 service 
+                        with performance testing, resource utilization analysis, and supercoins integration
+                    </p>
+                    <div class="row mt-4">
+                        <div class="col-md-4">
+                            <div class="metric-card">
+                                <div class="metric-value">3</div>
+                                <div class="metric-label">Test Runs</div>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="metric-card">
+                                <div class="metric-value">100</div>
+                                <div class="metric-label">Max Users</div>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="metric-card">
+                                <div class="metric-value">765.6</div>
+                                <div class="metric-label">RPS Achieved</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Problem Statement -->
+    <section class="section">
+        <div class="container">
+            <h2 class="section-title" data-aos="fade-up">Problem Statement</h2>
+            <p class="section-subtitle" data-aos="fade-up" data-aos-delay="200">
+                Understanding the need for comprehensive NFR evaluation in CNC 2.0 service
+            </p>
+
+            <div class="row">
+                <div class="col-lg-8 mx-auto">
+                    <div class="card" data-aos="fade-up">
+                        <div class="card-header">
+                            <h3><i class="fas fa-exclamation-triangle me-2"></i>NFR Evaluation Challenge</h3>
+                        </div>
+                        <div class="card-body p-4">
+                            <p class="lead mb-4">
+                                The CNC (Context, Notifications, Calculations) 2.0 service required comprehensive 
+                                Non-Functional Requirements evaluation to ensure optimal performance for supercoins calculation.
+                            </p>
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <h5><i class="fas fa-clock text-warning me-2"></i>Performance Requirements</h5>
+                                    <ul class="list-unstyled">
+                                        <li><i class="fas fa-circle text-primary me-2"></i>High throughput requirements</li>
+                                        <li><i class="fas fa-circle text-primary me-2"></i>Low latency expectations</li>
+                                        <li><i class="fas fa-circle text-primary me-2"></i>Resource utilization optimization</li>
+                                        <li><i class="fas fa-circle text-primary me-2"></i>CPU throttling prevention</li>
+                                    </ul>
+                                </div>
+                                <div class="col-md-6">
+                                    <h5><i class="fas fa-server text-info me-2"></i>Infrastructure Challenges</h5>
+                                    <ul class="list-unstyled">
+                                        <li><i class="fas fa-circle text-primary me-2"></i>Kubernetes pod monitoring</li>
+                                        <li><i class="fas fa-circle text-primary me-2"></i>Cluster resource management</li>
+                                        <li><i class="fas fa-circle text-primary me-2"></i>Worker CPU utilization</li>
+                                        <li><i class="fas fa-circle text-primary me-2"></i>Memory usage optimization</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Solution Design -->
+    <section class="section" style="background: var(--bg-light);">
+        <div class="container">
+            <h2 class="section-title" data-aos="fade-up">Solution Design</h2>
+            <p class="section-subtitle" data-aos="fade-up" data-aos-delay="200">
+                Comprehensive NFR evaluation methodology with performance testing and monitoring
+            </p>
+
+            <div class="row">
+                <div class="col-lg-8 mx-auto">
+                    <div class="card" data-aos="fade-up">
+                        <div class="card-header">
+                            <h3><i class="fas fa-lightbulb me-2"></i>NFR Evaluation Strategy</h3>
+                        </div>
+                        <div class="card-body p-4">
+                            <p class="lead mb-4">
+                                Implemented a systematic approach to evaluate Non-Functional Requirements 
+                                through multiple test runs with comprehensive monitoring and analysis.
+                            </p>
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <h5><i class="fas fa-chart-line text-success me-2"></i>Performance Testing</h5>
+                                    <ul class="list-unstyled">
+                                        <li><i class="fas fa-check-circle text-success me-2"></i>Multiple test runs (10, 20, 100 users)</li>
+                                        <li><i class="fas fa-check-circle text-success me-2"></i>Variable load rates (0.1, 1.0)</li>
+                                        <li><i class="fas fa-check-circle text-success me-2"></i>Duration-based testing (2-5 minutes)</li>
+                                        <li><i class="fas fa-check-circle text-success me-2"></i>RPS (Requests Per Second) measurement</li>
+                                    </ul>
+                                </div>
+                                <div class="col-md-6">
+                                    <h5><i class="fas fa-eye text-info me-2"></i>Monitoring & Analysis</h5>
+                                    <ul class="list-unstyled">
+                                        <li><i class="fas fa-check-circle text-success me-2"></i>Grafana dashboard integration</li>
+                                        <li><i class="fas fa-check-circle text-success me-2"></i>CPU usage and throttling monitoring</li>
+                                        <li><i class="fas fa-check-circle text-success me-2"></i>Memory utilization tracking</li>
+                                        <li><i class="fas fa-check-circle text-success me-2"></i>Cluster resource analysis</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Test Results -->
+    <section class="section">
+        <div class="container">
+            <h2 class="section-title" data-aos="fade-up">Test Results & Analysis</h2>
+            <p class="section-subtitle" data-aos="fade-up" data-aos-delay="200">
+                Detailed performance metrics and resource utilization findings
+            </p>
+
+            <div class="comparison-grid">
+                <div class="comparison-card" data-aos="fade-up">
+                    <div class="comparison-icon before-icon">
+                        <i class="fas fa-play"></i>
+                    </div>
+                    <h3 class="comparison-title">First Run (10 Users)</h3>
+                    <ul class="list-unstyled">
+                        <li><i class="fas fa-users text-primary me-2"></i>10 users, 0.1 rate, 5 mins</li>
+                        <li><i class="fas fa-microchip text-success me-2"></i>CPU Usage: 0.335 (lockin-cnc-container)</li>
+                        <li><i class="fas fa-memory text-info me-2"></i>Memory: 185.63 MB (master)</li>
+                        <li><i class="fas fa-check-circle text-success me-2"></i>0% CPU throttling</li>
+                        <li><i class="fas fa-chart-line text-warning me-2"></i>Baseline performance established</li>
+                    </ul>
+                </div>
+
+                <div class="comparison-card" data-aos="fade-up" data-aos-delay="200">
+                    <div class="comparison-icon after-icon">
+                        <i class="fas fa-tachometer-alt"></i>
+                    </div>
+                    <h3 class="comparison-title">Second Run (20 Users)</h3>
+                    <ul class="list-unstyled">
+                        <li><i class="fas fa-users text-primary me-2"></i>20 users, 1.0 rate, 5 mins</li>
+                        <li><i class="fas fa-microchip text-success me-2"></i>CPU Usage: 0.503 (lockin-cnc-container)</li>
+                        <li><i class="fas fa-memory text-info me-2"></i>Memory: 179.89 MB (master)</li>
+                        <li><i class="fas fa-check-circle text-success me-2"></i>0% CPU throttling</li>
+                        <li><i class="fas fa-chart-line text-warning me-2"></i>Performance scaling observed</li>
+                    </ul>
+                </div>
+
+                <div class="comparison-card" data-aos="fade-up" data-aos-delay="400">
+                    <div class="comparison-icon after-icon">
+                        <i class="fas fa-rocket"></i>
+                    </div>
+                    <h3 class="comparison-title">Third Run (100 Users)</h3>
+                    <ul class="list-unstyled">
+                        <li><i class="fas fa-users text-primary me-2"></i>100 users, 1.0 rate, 2 mins</li>
+                        <li><i class="fas fa-microchip text-success me-2"></i>CPU Usage: 0.818 (lockin-cnc-container)</li>
+                        <li><i class="fas fa-memory text-info me-2"></i>Memory: 183.45 MB (master)</li>
+                        <li><i class="fas fa-exclamation-triangle text-warning me-2"></i>CPU warning at 499% threshold</li>
+                        <li><i class="fas fa-chart-line text-danger me-2"></i>Performance bottleneck identified</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Impact Metrics -->
+    <section class="section" style="background: var(--bg-light);">
+        <div class="container">
+            <h2 class="section-title" data-aos="fade-up">Impact & Findings</h2>
+            <p class="section-subtitle" data-aos="fade-up" data-aos-delay="200">
+                Key insights and recommendations from NFR evaluation
+            </p>
+
+            <div class="impact-grid">
+                <div class="impact-card" data-aos="fade-up">
+                    <div class="impact-value">765.6</div>
+                    <div class="impact-label">RPS Achieved</div>
+                    <p class="text-muted mt-2">Maximum requests per second under load testing</p>
+                </div>
+                <div class="impact-card" data-aos="fade-up" data-aos-delay="200">
+                    <div class="impact-value">0%</div>
+                    <div class="impact-label">Failure Rate</div>
+                    <p class="text-muted mt-2">Zero failures during comprehensive testing</p>
+                </div>
+                <div class="impact-card" data-aos="fade-up" data-aos-delay="400">
+                    <div class="impact-value">499%</div>
+                    <div class="impact-label">CPU Threshold</div>
+                    <p class="text-muted mt-2">Worker CPU warning threshold identified</p>
+                </div>
+                <div class="impact-card" data-aos="fade-up" data-aos-delay="600">
+                    <div class="impact-value">3</div>
+                    <div class="impact-label">Test Scenarios</div>
+                    <p class="text-muted mt-2">Comprehensive evaluation across different loads</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Technology Stack -->
+    <section class="section">
+        <div class="container">
+            <h2 class="section-title" data-aos="fade-up">Technology Stack</h2>
+            <p class="section-subtitle" data-aos="fade-up" data-aos-delay="200">
+                Tools and technologies used for NFR evaluation and monitoring
+            </p>
+
+            <div class="tech-stack">
+                <div class="tech-item" data-aos="fade-up">
+                    <div class="tech-icon">
+                        <i class="fas fa-bug"></i>
+                    </div>
+                    <h5>Locust</h5>
+                    <p>Load testing framework for performance evaluation</p>
+                </div>
+
+                <div class="tech-item" data-aos="fade-up" data-aos-delay="100">
+                    <div class="tech-icon">
+                        <i class="fas fa-chart-area"></i>
+                    </div>
+                    <h5>Grafana</h5>
+                    <p>Real-time monitoring and visualization dashboard</p>
+                </div>
+
+                <div class="tech-item" data-aos="fade-up" data-aos-delay="200">
+                    <div class="tech-icon">
+                        <i class="fas fa-cube"></i>
+                    </div>
+                    <h5>Kubernetes</h5>
+                    <p>Container orchestration and resource management</p>
+                </div>
+
+                <div class="tech-item" data-aos="fade-up" data-aos-delay="300">
+                    <div class="tech-icon">
+                        <i class="fas fa-database"></i>
+                    </div>
+                    <h5>Prometheus</h5>
+                    <p>Metrics collection and monitoring system</p>
+                </div>
+
+                <div class="tech-item" data-aos="fade-up" data-aos-delay="400">
+                    <div class="tech-icon">
+                        <i class="fas fa-bell"></i>
+                    </div>
+                    <h5>Alertz</h5>
+                    <p>Alerting and notification system</p>
+                </div>
+
+                <div class="tech-item" data-aos="fade-up" data-aos-delay="500">
+                    <div class="tech-icon">
+                        <i class="fas fa-file-alt"></i>
+                    </div>
+                    <h5>Google Drive</h5>
+                    <p>Documentation and report storage</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Conclusion -->
+    <section class="section">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-8 mx-auto">
+                    <div class="conclusion-card" data-aos="fade-up">
+                        <h2><i class="fas fa-trophy me-2"></i>Conclusion</h2>
+                        <p class="lead">
+                            The CNC NFR evaluation provided critical insights into the service's performance characteristics, 
+                            resource utilization patterns, and scalability limits. The comprehensive testing methodology 
+                            ensured optimal performance for supercoins calculation integration.
+                        </p>
+                        <div class="row text-center">
+                            <div class="col-md-4">
+                                <h4>Performance Insights</h4>
+                                <p>Identified optimal load capacity and resource requirements</p>
+                            </div>
+                            <div class="col-md-4">
+                                <h4>Scalability Analysis</h4>
+                                <p>Determined service limits and optimization opportunities</p>
+                            </div>
+                            <div class="col-md-4">
+                                <h4>Supercoins Integration</h4>
+                                <p>Ensured reliable performance for calculation workflows</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Back to Portfolio Button -->
+    <section class="section">
+        <div class="container text-center">
+            <a href="index.html" class="btn-back">
+                <i class="fas fa-arrow-left me-2"></i>Back to Portfolio
+            </a>
+        </div>
+    </section>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        AOS.init({ duration: 1000, once: true, offset: 100 });
+    </script>
+</body>
+</html> 

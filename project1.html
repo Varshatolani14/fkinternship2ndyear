@@ -1,0 +1,872 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lokin-watcher: The Alerting Service of Lockin</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <style>
+        :root {
+            --primary-blue: #2874f0;
+            --primary-light: #4a90e2;
+            --primary-dark: #1e40af;
+            --white: #ffffff;
+            --light-gray: #fafafa;
+            --medium-gray: #f5f5f5;
+            --dark-gray: #6b7280;
+            --text-primary: #374151;
+            --text-secondary: #6b7280;
+            --border-color: #e5e7eb;
+            --flipkart-orange: #ff9f00;
+            --flipkart-pink: #ec4899;
+            --flipkart-green: #10b981;
+            --flipkart-purple: #8b5cf6;
+            --shadow-light: rgba(0,0,0,0.03);
+            --shadow-medium: rgba(0,0,0,0.06);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            line-height: 1.6;
+            color: var(--text-primary);
+            background: var(--white);
+        }
+
+        .navbar {
+            background: var(--white);
+            box-shadow: 0 2px 20px var(--shadow-light);
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .navbar-brand {
+            font-weight: 700;
+            font-size: 1.5rem;
+            color: var(--primary-blue) !important;
+        }
+
+        .hero-section {
+            background: linear-gradient(135deg, var(--flipkart-pink), var(--flipkart-purple));
+            color: white;
+            padding: 5rem 0;
+            text-align: center;
+        }
+
+        .hero-title {
+            font-size: 3.5rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .hero-subtitle {
+            font-size: 1.3rem;
+            opacity: 0.9;
+            margin-bottom: 2rem;
+        }
+
+        .hero-description {
+            font-size: 1.1rem;
+            opacity: 0.8;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .project-meta {
+            display: flex;
+            gap: 2rem;
+            flex-wrap: wrap;
+            margin-top: 2rem;
+            justify-content: center;
+        }
+
+        .meta-item {
+            background: rgba(255,255,255,0.2);
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-size: 0.9rem;
+        }
+
+        .section {
+            padding: 4rem 0;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            font-weight: 700;
+            text-align: center;
+            margin-bottom: 1rem;
+            color: var(--text-primary);
+        }
+
+        .section-subtitle {
+            font-size: 1.2rem;
+            text-align: center;
+            color: var(--text-secondary);
+            margin-bottom: 3rem;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .card {
+            background: var(--white);
+            border-radius: 12px;
+            box-shadow: 0 4px 20px var(--shadow-medium);
+            border: 1px solid var(--border-color);
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 30px var(--shadow-medium);
+        }
+
+        .card-header {
+            background: linear-gradient(135deg, var(--flipkart-pink), var(--flipkart-purple));
+            color: white;
+            padding: 1.5rem;
+            font-weight: 600;
+            font-size: 1.2rem;
+        }
+
+        .card-body {
+            padding: 2rem;
+        }
+
+        .tech-stack {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .tech-item {
+            background: var(--white);
+            padding: 1.5rem;
+            border-radius: 8px;
+            text-align: center;
+            border: 1px solid var(--border-color);
+            box-shadow: 0 2px 10px var(--shadow-light);
+        }
+
+        .tech-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            color: var(--text-secondary);
+        }
+
+        .diagram-section {
+            margin: 3rem 0;
+        }
+
+        .diagram-card {
+            background: var(--white);
+            border-radius: 12px;
+            box-shadow: 0 4px 20px var(--shadow-medium);
+            border: 1px solid var(--border-color);
+            overflow: hidden;
+            margin-bottom: 2rem;
+        }
+
+        .diagram-title {
+            background: linear-gradient(135deg, var(--flipkart-orange), var(--flipkart-green));
+            color: white;
+            padding: 1.5rem;
+            font-weight: 600;
+            font-size: 1.3rem;
+        }
+
+        .diagram-content {
+            padding: 2rem;
+        }
+
+        .mermaid-diagram {
+            background: var(--light-gray);
+            border-radius: 8px;
+            padding: 2rem;
+            margin: 1rem 0;
+            border: 1px solid var(--border-color);
+        }
+
+        .architecture-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+
+        .impact-metrics {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+
+        .metric-card {
+            background: var(--white);
+            border-radius: 12px;
+            padding: 2rem;
+            text-align: center;
+            box-shadow: 0 4px 20px var(--shadow-medium);
+            border: 1px solid var(--border-color);
+        }
+
+        .metric-value {
+            font-size: 3rem;
+            font-weight: 800;
+            color: var(--text-primary);
+            margin-bottom: 0.5rem;
+        }
+
+        .metric-label {
+            font-size: 1.1rem;
+            color: var(--text-secondary);
+            font-weight: 600;
+        }
+
+        .comparison-section {
+            margin: 3rem 0;
+        }
+
+        .comparison-card {
+            background: var(--white);
+            border-radius: 12px;
+            box-shadow: 0 4px 20px var(--shadow-medium);
+            border: 1px solid var(--border-color);
+            overflow: hidden;
+        }
+
+        .comparison-header {
+            padding: 1.5rem;
+            font-weight: 600;
+            font-size: 1.2rem;
+            text-align: center;
+        }
+
+        .before-header {
+            background: var(--medium-gray);
+            color: var(--text-primary);
+        }
+
+        .after-header {
+            background: var(--medium-gray);
+            color: var(--text-primary);
+        }
+
+        .comparison-content {
+            padding: 2rem;
+        }
+
+        .step-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .step-item {
+            padding: 1rem;
+            margin: 0.5rem 0;
+            border-radius: 8px;
+            border-left: 4px solid;
+            background: var(--light-gray);
+        }
+
+        .step-item.before {
+            border-left-color: var(--text-secondary);
+            background: var(--light-gray);
+        }
+
+        .step-item.after {
+            border-left-color: var(--text-secondary);
+            background: var(--light-gray);
+        }
+
+        .code-block {
+            background: #2d3748;
+            color: #e2e8f0;
+            padding: 1.5rem;
+            border-radius: 10px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9rem;
+            overflow-x: auto;
+            margin: 1rem 0;
+        }
+
+        .btn-back {
+            background: var(--primary-blue);
+            color: white;
+            padding: 0.75rem 1.5rem;
+            border: none;
+            border-radius: 8px;
+            text-decoration: none;
+            display: inline-block;
+            margin: 1rem 0;
+            transition: all 0.3s ease;
+        }
+
+        .btn-back:hover {
+            background: var(--primary-dark);
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        /* Demo Section Styles */
+        .demo-card {
+            background: rgba(255,255,255,0.1);
+            border-radius: 20px;
+            padding: 2.5rem;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.2);
+            box-shadow: 0 8px 32px rgba(0,0,0,0.1);
+        }
+
+        .demo-header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .demo-icon {
+            font-size: 2rem;
+            color: var(--flipkart-orange);
+        }
+
+        .btn-demo {
+            display: inline-flex;
+            align-items: center;
+            background: var(--flipkart-orange);
+            color: white;
+            padding: 1rem 2rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(255, 159, 0, 0.3);
+        }
+
+        .btn-demo:hover {
+            background: #e68900;
+            color: white;
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(255, 159, 0, 0.4);
+        }
+
+        .scrollbar {
+            scrollbar-width: thin;
+            scrollbar-color: var(--text-secondary) var(--light-gray);
+        }
+
+        .scrollbar::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        .scrollbar::-webkit-scrollbar-track {
+            background: var(--light-gray);
+        }
+
+        .scrollbar::-webkit-scrollbar-thumb {
+            background: var(--text-secondary);
+            border-radius: 4px;
+        }
+
+        @media (max-width: 768px) {
+            .hero-title {
+                font-size: 2.5rem;
+            }
+            
+            .section-title {
+                font-size: 2rem;
+            }
+            
+            .container {
+                padding: 0 1rem;
+            }
+        }
+    </style>
+</head>
+<body class="scrollbar">
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">
+                <i class="fas fa-bell me-2"></i>Lokin-watcher
+            </a>
+            <a href="index.html" class="btn btn-outline-light">
+                <i class="fas fa-arrow-left me-2"></i>Back to Portfolio
+            </a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero-section">
+        <div class="container">
+            <div style="width: 280px; height: 70px; margin: 0 auto 2rem auto; display: flex; align-items: center; justify-content: flex-start; padding: 0;">
+                <span style="color: #2874f0; font-weight: bold; font-size: 40px; font-style: italic; font-family: Arial, sans-serif;">Flipkart</span>
+                <div style="position: relative; width: 50px; height: 50px; margin-left: 8px;">
+                    <div style="width: 38px; height: 28px; background: #ff9f00; border-radius: 5px; position: absolute; top: 12px; left: 0;"></div>
+                    <div style="width: 20px; height: 12px; border: 2px solid #ffffff; border-bottom: none; border-radius: 12px 12px 0 0; position: absolute; top: 0; left: 6px;"></div>
+                    <span style="position: absolute; top: 18px; left: 12px; color: #2874f0; font-weight: bold; font-size: 20px; font-family: Arial, sans-serif;">f</span>
+                </div>
+            </div>
+            <h1 class="hero-title" data-aos="fade-up">
+                <i class="fas fa-bell me-3"></i>Lokin-watcher
+            </h1>
+            <p class="hero-subtitle" data-aos="fade-up" data-aos-delay="200">
+                The Alerting Service of Lockin
+            </p>
+            <p class="hero-description" data-aos="fade-up" data-aos-delay="400">
+                A Spring Boot service for managing hosts and policies for alerting and monitoring operations. 
+                Provides CRUD operations for hosts (databases, VMs, applications) and policies (DB queries, scripts, API calls) 
+                with strategy pattern implementation for different host and policy types.
+            </p>
+            <div class="project-meta" data-aos="fade-up" data-aos-delay="600">
+                <span class="meta-item"><i class="fas fa-calendar me-2"></i>Duration: 2 months</span>
+                <span class="meta-item"><i class="fas fa-users me-2"></i>Team: Loyalty</span>
+                <span class="meta-item"><i class="fas fa-tag me-2"></i>Domain: SuperCoins</span>
+                <span class="meta-item"><i class="fas fa-code me-2"></i>Tech: Python, Flask</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Problem Statement -->
+    <section class="section">
+        <div class="container">
+            <h2 class="section-title" data-aos="fade-up">Problem Statement</h2>
+            <p class="section-subtitle" data-aos="fade-up" data-aos-delay="200">
+                Addressing manual database validation and alerting challenges
+            </p>
+            
+            <div class="card" data-aos="fade-up">
+                <div class="card-header">
+                    <i class="fas fa-exclamation-triangle me-2"></i>Critical Issue
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-lg-6">
+                            <h4><i class="fas fa-database me-2"></i>Specific Problem</h4>
+                            <p>Manual execution of database validation queries requiring constant monitoring, with no automated system to validate query outputs against thresholds. Rundeck email functionality not working, leading to lack of automated alerting for failures.</p>
+                            
+                            <h4><i class="fas fa-chart-line me-2"></i>Business Impact</h4>
+                            <ul>
+                                <li>Manual intervention required for critical database validations</li>
+                                <li>Risk of missing important alerts due to manual monitoring</li>
+                                <li>Time-consuming process for managing multiple database queries</li>
+                                <li>No automated alerting mechanism for operational issues</li>
+                                <li>Manual process to check if data is greater/lesser than expected values</li>
+                            </ul>
+                        </div>
+                        <div class="col-lg-6">
+                            <h4><i class="fas fa-target me-2"></i>Solution Requirements</h4>
+                            <p>Create an automated system for database query validation and alerting:</p>
+                            <ul>
+                                <li>Automated database query execution and threshold validation</li>
+                                <li>Host management for database connections with credentials</li>
+                                <li>Policy management with query definitions and scheduling</li>
+                                <li>Integration with Rundeck for job scheduling and execution</li>
+                                <li>Email-based alerting system for threshold breaches and failures</li>
+                                <li>Automated onboarding of database hosts with proper credentials</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- System Architecture -->
+    <section class="section">
+        <div class="container">
+            <h2 class="section-title" data-aos="fade-up">System Architecture</h2>
+            <p class="section-subtitle" data-aos="fade-up" data-aos-delay="200">
+                High-level system design and component interactions
+            </p>
+
+            <div class="diagram-card" data-aos="fade-up">
+                <div class="diagram-title">
+                    <i class="fas fa-project-diagram me-2"></i>System Architecture Overview
+                </div>
+                <div class="diagram-content">
+                                            <div class="diagram-image">
+                            <iframe src="system-architecture.html" 
+                                    style="width: 100%; height: 600px; border: none; border-radius: 10px; box-shadow: 0 4px 20px rgba(0,0,0,0.1);">
+                            </iframe>
+                        </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Class Diagrams -->
+    <section class="section">
+        <div class="container">
+            <h2 class="section-title" data-aos="fade-up">Class Architecture</h2>
+            <p class="section-subtitle" data-aos="fade-up" data-aos-delay="200">
+                Detailed class diagrams showing object relationships and design patterns
+            </p>
+
+            <div class="diagram-section">
+                <div class="diagram-card" data-aos="fade-up">
+                    <div class="diagram-title">
+                        <i class="fas fa-sitemap me-2"></i>Host Management Class Diagram
+                    </div>
+                    <div class="diagram-content">
+                        <div class="diagram-image">
+                            <iframe src="host-class-diagram.html" 
+                                    style="width: 100%; height: 800px; border: none; border-radius: 10px; box-shadow: 0 4px 20px rgba(0,0,0,0.1);">
+                            </iframe>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="diagram-card" data-aos="fade-up" data-aos-delay="200">
+                    <div class="diagram-title">
+                        <i class="fas fa-cogs me-2"></i>Policy Management Class Diagram
+                    </div>
+                    <div class="diagram-content">
+                        <div class="diagram-image">
+                            <iframe src="policy-class-diagram.html" 
+                                    style="width: 100%; height: 800px; border: none; border-radius: 10px; box-shadow: 0 4px 20px rgba(0,0,0,0.1);">
+                            </iframe>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Database Schema -->
+    <section class="section">
+        <div class="container">
+            <h2 class="section-title" data-aos="fade-up">Database Schema</h2>
+            <p class="section-subtitle" data-aos="fade-up" data-aos-delay="200">
+                Comprehensive database design with proper relationships and indexing
+            </p>
+
+            <div class="diagram-card" data-aos="fade-up">
+                <div class="diagram-title">
+                    <i class="fas fa-database me-2"></i>Entity Relationship Diagram
+                </div>
+                <div class="diagram-content">
+                                            <div class="diagram-image">
+                            <iframe src="database-schema.html" 
+                                    style="width: 100%; height: 800px; border: none; border-radius: 10px; box-shadow: 0 4px 20px rgba(0,0,0,0.1);">
+                            </iframe>
+                        </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Flow Diagrams -->
+    <section class="section">
+        <div class="container">
+            <h2 class="section-title" data-aos="fade-up">Process Flows</h2>
+            <p class="section-subtitle" data-aos="fade-up" data-aos-delay="200">
+                Detailed sequence diagrams showing system interactions and workflows
+            </p>
+
+            <div class="diagram-section">
+                <div class="diagram-card" data-aos="fade-up">
+                    <div class="diagram-title">
+                        <i class="fas fa-route me-2"></i>Host Onboarding Flow
+                    </div>
+                    <div class="diagram-content">
+                        <div class="diagram-image">
+                            <iframe src="host-flow.html" 
+                                    style="width: 100%; height: 600px; border: none; border-radius: 10px; box-shadow: 0 4px 20px rgba(0,0,0,0.1);">
+                            </iframe>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="diagram-card" data-aos="fade-up" data-aos-delay="200">
+                    <div class="diagram-title">
+                        <i class="fas fa-cogs me-2"></i>Policy Creation Flow
+                    </div>
+                    <div class="diagram-content">
+                        <div class="diagram-image">
+                            <iframe src="policy-flow.html" 
+                                    style="width: 100%; height: 600px; border: none; border-radius: 10px; box-shadow: 0 4px 20px rgba(0,0,0,0.1);">
+                            </iframe>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Before/After Comparison -->
+    <section class="section">
+        <div class="container">
+            <h2 class="section-title" data-aos="fade-up">Before vs After</h2>
+            <p class="section-subtitle" data-aos="fade-up" data-aos-delay="200">
+                Transformation from manual monitoring to automated alerting system
+            </p>
+
+            <div class="comparison-section">
+                <div class="row">
+                    <div class="col-lg-6">
+                        <div class="comparison-card" data-aos="fade-up">
+                            <div class="comparison-header before-header">
+                                <i class="fas fa-exclamation-triangle me-2"></i>Before: Manual Monitoring
+                            </div>
+                            <div class="comparison-content">
+                                <ul class="step-list">
+                                    <li class="step-item before">
+                                        <strong>Manual Job Monitoring:</strong> Oncall had to manually check archival job status
+                                    </li>
+                                    <li class="step-item before">
+                                        <strong>No Alerting:</strong> Job failures went unnoticed until database space issues
+                                    </li>
+                                    <li class="step-item before">
+                                        <strong>Reactive Response:</strong> Issues discovered only after impact on system
+                                    </li>
+                                    <li class="step-item before">
+                                        <strong>Time-Consuming:</strong> Manual verification of job completion status
+                                    </li>
+                                    <li class="step-item before">
+                                        <strong>Error-Prone:</strong> Human oversight in monitoring critical processes
+                                    </li>
+                                    <li class="step-item before">
+                                        <strong>No Historical Data:</strong> No tracking of job execution patterns
+                                    </li>
+                                </ul>
+                                
+                                <div style="margin-top: 1rem; padding: 1rem; background: #fff5f5; border-radius: 5px; border-left: 4px solid #d32f2f;">
+                                    <strong>Impact:</strong> High risk of database space issues and system performance degradation
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="col-lg-6">
+                        <div class="comparison-card" data-aos="fade-up" data-aos-delay="200">
+                            <div class="comparison-header after-header">
+                                <i class="fas fa-check-circle me-2"></i>After: Automated Alerting
+                            </div>
+                            <div class="comparison-content">
+                                <ul class="step-list">
+                                    <li class="step-item after">
+                                        <strong>Automated Monitoring:</strong> System automatically tracks job execution status
+                                    </li>
+                                    <li class="step-item after">
+                                        <strong>Proactive Alerting:</strong> Immediate notifications on job failures
+                                    </li>
+                                    <li class="step-item after">
+                                        <strong>Preventive Action:</strong> Issues identified before system impact
+                                    </li>
+                                    <li class="step-item after">
+                                        <strong>Time-Efficient:</strong> Zero manual intervention required
+                                    </li>
+                                    <li class="step-item after">
+                                        <strong>Reliable:</strong> Consistent monitoring without human error
+                                    </li>
+                                    <li class="step-item after">
+                                        <strong>Comprehensive Analytics:</strong> Complete execution history and patterns
+                                    </li>
+                                </ul>
+                                
+                                <div style="margin-top: 1rem; padding: 1rem; background: #f0fff4; border-radius: 5px; border-left: 4px solid #388e3c;">
+                                    <strong>Impact:</strong> 90% reduction in monitoring effort, proactive issue resolution
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Impact Metrics -->
+    <section class="section">
+        <div class="container">
+            <h2 class="section-title" data-aos="fade-up">Impact & Metrics</h2>
+            <p class="section-subtitle" data-aos="fade-up" data-aos-delay="200">
+                Quantifiable improvements and business value delivered
+            </p>
+
+            <div class="impact-metrics">
+                <div class="metric-card" data-aos="fade-up">
+                    <div class="metric-value">90%</div>
+                    <div class="metric-label">Reduction in Manual Monitoring</div>
+                    <p style="margin-top: 1rem; color: var(--text-secondary);">
+                        Automated alerting eliminates the need for manual job status checking
+                    </p>
+                </div>
+
+                <div class="metric-card" data-aos="fade-up" data-aos-delay="100">
+                    <div class="metric-value">100%</div>
+                    <div class="metric-label">Alert Coverage</div>
+                    <p style="margin-top: 1rem; color: var(--text-secondary);">
+                        All critical archival jobs now have automated monitoring and alerting
+                    </p>
+                </div>
+
+                <div class="metric-card" data-aos="fade-up" data-aos-delay="200">
+                    <div class="metric-value">24/7</div>
+                    <div class="metric-label">Continuous Monitoring</div>
+                    <p style="margin-top: 1rem; color: var(--text-secondary);">
+                        Round-the-clock automated monitoring without human intervention
+                    </p>
+                </div>
+
+                <div class="metric-card" data-aos="fade-up" data-aos-delay="300">
+                    <div class="metric-value">0</div>
+                    <div class="metric-label">Database Space Issues</div>
+                    <p style="margin-top: 1rem; color: var(--text-secondary);">
+                        Proactive alerting prevents database space accumulation issues
+                    </p>
+                </div>
+
+                <div class="metric-card" data-aos="fade-up" data-aos-delay="400">
+                    <div class="metric-value">5min</div>
+                    <div class="metric-label">Alert Response Time</div>
+                    <p style="margin-top: 1rem; color: var(--text-secondary);">
+                        On-call team notified within 5 minutes of job failure detection
+                    </p>
+                </div>
+
+                <div class="metric-card" data-aos="fade-up" data-aos-delay="500">
+                    <div class="metric-value">1000+</div>
+                    <div class="metric-label">Policies Supported</div>
+                    <p style="margin-top: 1rem; color: var(--text-secondary);">
+                        Scalable architecture supports thousands of monitoring policies
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Technology Stack -->
+    <section class="section">
+        <div class="container">
+            <h2 class="section-title" data-aos="fade-up">Technology Stack</h2>
+            <p class="section-subtitle" data-aos="fade-up" data-aos-delay="200">
+                Modern, robust technologies powering the alerting service
+            </p>
+
+            <div class="tech-stack">
+                <div class="tech-item" data-aos="fade-up">
+                    <div class="tech-icon">
+                        <i class="fab fa-java"></i>
+                    </div>
+                    <h5>Java 17</h5>
+                    <p>Modern Java with enhanced performance and features</p>
+                </div>
+
+                <div class="tech-item" data-aos="fade-up" data-aos-delay="100">
+                    <div class="tech-icon">
+                        <i class="fas fa-leaf"></i>
+                    </div>
+                    <h5>Spring Boot 3.2.0</h5>
+                    <p>Enterprise-grade framework for microservices</p>
+                </div>
+
+                <div class="tech-item" data-aos="fade-up" data-aos-delay="200">
+                    <div class="tech-icon">
+                        <i class="fas fa-database"></i>
+                    </div>
+                    <h5>MySQL + JOOQ</h5>
+                    <p>Type-safe database operations with code generation</p>
+                </div>
+
+                <div class="tech-item" data-aos="fade-up" data-aos-delay="300">
+                    <div class="tech-icon">
+                        <i class="fas fa-cogs"></i>
+                    </div>
+                    <h5>Strategy Pattern</h5>
+                    <p>Host and Policy strategy implementations</p>
+                </div>
+
+                <div class="tech-item" data-aos="fade-up" data-aos-delay="400">
+                    <div class="tech-icon">
+                        <i class="fas fa-factory"></i>
+                    </div>
+                    <h5>Factory Pattern</h5>
+                    <p>HostStrategyFactory and PolicyStrategyFactory</p>
+                </div>
+
+                <div class="tech-item" data-aos="fade-up" data-aos-delay="500">
+                    <div class="tech-icon">
+                        <i class="fas fa-book"></i>
+                    </div>
+                    <h5>SpringDoc OpenAPI</h5>
+                    <p>API documentation and testing</p>
+                </div>
+
+                <div class="tech-item" data-aos="fade-up" data-aos-delay="600">
+                    <div class="tech-icon">
+                        <i class="fas fa-tools"></i>
+                    </div>
+                    <h5>Lombok</h5>
+                    <p>Reducing boilerplate code</p>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Live Demo Section -->
+    <section class="section" style="background: linear-gradient(135deg, var(--flipkart-pink), var(--flipkart-purple));">
+        <div class="container">
+            <div class="text-center" data-aos="fade-up">
+                <h2 class="section-title" style="color: white; margin-bottom: 1rem;">Live Demo</h2>
+                <p class="section-subtitle" style="color: rgba(255,255,255,0.9); margin-bottom: 3rem;">
+                    Experience the Lokin-watcher system in action
+                </p>
+            </div>
+            
+            <div class="row justify-content-center">
+                <div class="col-lg-8">
+                    <div class="demo-card" data-aos="fade-up" data-aos-delay="200">
+                        <div class="demo-header">
+                            <i class="fas fa-play-circle demo-icon"></i>
+                            <h4 style="color: white; margin: 0;">System Demonstration</h4>
+                        </div>
+                        <div class="demo-content">
+                            <p style="color: rgba(255,255,255,0.9); margin-bottom: 2rem;">
+                                Watch a comprehensive demonstration of the Lokin-watcher alerting service, showcasing host management, policy execution, and automated alerting capabilities.
+                            </p>
+                            <a href="https://drive.google.com/file/d/1L62lAcOh-duoikZUgPH8MeIzrlyZm-1X/view?usp=drive_web" 
+                               target="_blank" 
+                               class="btn-demo">
+                                <i class="fas fa-external-link-alt me-2"></i>
+                                Watch Live Demo
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Back to Portfolio Button -->
+    <section class="section">
+        <div class="container text-center">
+            <a href="index.html" class="btn-back">
+                <i class="fas fa-arrow-left me-2"></i>Back to Portfolio
+            </a>
+        </div>
+    </section>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        AOS.init({ duration: 1000, once: true, offset: 100 });
+    </script>
+</body>
+</html> 

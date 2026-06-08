@@ -1,0 +1,1073 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Project 2: Coin Manager Onboarding Automation | Varsha Tolani</title>
+    
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- AOS Animation -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    
+    <style>
+        :root {
+            --flipkart-orange: #ff9f00;
+            --flipkart-blue: #2874f0;
+            --flipkart-dark: #172337;
+            --flipkart-light: #f1f3f6;
+            --flipkart-white: #ffffff;
+            --flipkart-gray: #666666;
+            --success-green: #388e3c;
+            --warning-orange: #ff9800;
+            --danger-red: #d32f2f;
+            --elegant-gray: #f8f9fa;
+            --text-primary: #2c3e50;
+            --text-secondary: #6c757d;
+            --border-light: #e9ecef;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            line-height: 1.6;
+            color: var(--text-primary);
+            background-color: var(--flipkart-white);
+            overflow-x: hidden;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--elegant-gray);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--flipkart-blue);
+            border-radius: 3px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--flipkart-orange);
+        }
+
+        /* Navigation */
+        .navbar {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+            box-shadow: 0 2px 20px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+        }
+
+        .navbar-brand {
+            font-weight: 800;
+            color: var(--flipkart-blue) !important;
+            font-size: 1.5rem;
+        }
+
+        .nav-link {
+            font-weight: 600;
+            color: var(--text-primary) !important;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .nav-link:hover {
+            color: var(--flipkart-orange) !important;
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--flipkart-orange);
+            transition: width 0.3s ease;
+        }
+
+        .nav-link:hover::after {
+            width: 100%;
+        }
+
+        /* Hero Section */
+        .project-hero {
+            background: linear-gradient(135deg, var(--flipkart-blue) 0%, var(--flipkart-orange) 100%);
+            color: white;
+            padding: 8rem 0 4rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .project-hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="grain" width="100" height="100" patternUnits="userSpaceOnUse"><circle cx="50" cy="50" r="1" fill="white" opacity="0.1"/></pattern></defs><rect width="100" height="100" fill="url(%23grain)"/></svg>');
+            opacity: 0.2;
+        }
+
+        .project-hero-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        .project-title {
+            font-size: 3.5rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .project-subtitle {
+            font-size: 1.3rem;
+            opacity: 0.9;
+            margin-bottom: 2rem;
+        }
+
+        .project-meta {
+            display: flex;
+            gap: 2rem;
+            flex-wrap: wrap;
+            margin-top: 2rem;
+        }
+
+        .meta-item {
+            background: rgba(255,255,255,0.2);
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-size: 0.9rem;
+        }
+
+        /* Section Styles */
+        .section {
+            padding: 5rem 0;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+            color: var(--text-primary);
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 0;
+            width: 60px;
+            height: 4px;
+            background: linear-gradient(135deg, var(--flipkart-blue), var(--flipkart-orange));
+            border-radius: 2px;
+        }
+
+        .section-subtitle {
+            font-size: 1.2rem;
+            color: var(--text-secondary);
+            margin-bottom: 3rem;
+        }
+
+        /* Problem Statement */
+        .problem-section {
+            background: var(--elegant-gray);
+        }
+
+        .problem-card {
+            background: white;
+            border-radius: 20px;
+            padding: 3rem;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.08);
+            margin-bottom: 2rem;
+            border: 1px solid var(--border-light);
+        }
+
+        .problem-icon {
+            width: 80px;
+            height: 80px;
+            background: var(--danger-red);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        /* Solution Section */
+        .solution-card {
+            background: white;
+            border-radius: 20px;
+            padding: 3rem;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.08);
+            margin-bottom: 2rem;
+            border-left: 5px solid var(--success-green);
+            border: 1px solid var(--border-light);
+        }
+
+        .solution-icon {
+            width: 80px;
+            height: 80px;
+            background: var(--success-green);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        /* Before After Diagrams */
+        .comparison-section {
+            background: white;
+        }
+
+        .comparison-card {
+            background: var(--elegant-gray);
+            border-radius: 20px;
+            padding: 3rem;
+            margin-bottom: 2rem;
+            text-align: center;
+            border: 1px solid var(--border-light);
+        }
+
+        .comparison-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 2rem;
+            color: var(--text-primary);
+        }
+
+        .comparison-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .before-icon {
+            color: var(--danger-red);
+        }
+
+        .after-icon {
+            color: var(--success-green);
+        }
+
+        /* Technical Diagrams */
+        .diagram-section {
+            background: var(--elegant-gray);
+        }
+
+        .diagram-card {
+            background: white;
+            border-radius: 20px;
+            padding: 3rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.08);
+            border: 1px solid var(--border-light);
+        }
+
+        .diagram-title {
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 2rem;
+            color: var(--text-primary);
+            text-align: center;
+        }
+
+        .diagram-content {
+            background: var(--elegant-gray);
+            border-radius: 15px;
+            padding: 2rem;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9rem;
+            line-height: 1.6;
+            border: 1px solid var(--border-light);
+        }
+
+        .api-step {
+            background: white;
+            padding: 1rem;
+            margin: 0.5rem 0;
+            border-radius: 8px;
+            border-left: 4px solid var(--flipkart-blue);
+        }
+
+        .api-step.success {
+            border-left-color: var(--success-green);
+        }
+
+        .api-step.error {
+            border-left-color: var(--danger-red);
+        }
+
+        /* Technical Details */
+        .tech-section {
+            background: var(--elegant-gray);
+        }
+
+        .tech-card {
+            background: white;
+            border-radius: 20px;
+            padding: 2rem;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+            margin-bottom: 2rem;
+            transition: transform 0.3s ease;
+            border: 1px solid var(--border-light);
+        }
+
+        .tech-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .tech-icon {
+            width: 60px;
+            height: 60px;
+            background: var(--flipkart-blue);
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        /* Screenshots */
+        .screenshot-section {
+            background: white;
+        }
+
+        .screenshot-card {
+            background: var(--elegant-gray);
+            border-radius: 20px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            text-align: center;
+            border: 1px solid var(--border-light);
+        }
+
+        .screenshot-placeholder {
+            background: linear-gradient(135deg, var(--flipkart-blue), var(--flipkart-orange));
+            color: white;
+            padding: 4rem 2rem;
+            border-radius: 15px;
+            margin-bottom: 1rem;
+        }
+
+        /* UI Components */
+        .ui-section {
+            background: var(--elegant-gray);
+        }
+
+        .ui-component {
+            background: white;
+            border-radius: 20px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+            border: 1px solid var(--border-light);
+        }
+
+        .ui-preview {
+            background: var(--elegant-gray);
+            border: 2px solid var(--border-light);
+            border-radius: 10px;
+            padding: 2rem;
+            margin: 1rem 0;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9rem;
+        }
+
+        /* Impact Metrics */
+        .impact-section {
+            background: var(--elegant-gray);
+        }
+
+        .impact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .impact-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 20px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+            transition: transform 0.3s ease;
+            border: 1px solid var(--border-light);
+        }
+
+        .impact-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .impact-value {
+            font-size: 3rem;
+            font-weight: 800;
+            color: var(--flipkart-blue);
+            margin-bottom: 0.5rem;
+        }
+
+        .impact-label {
+            font-size: 1.1rem;
+            color: var(--text-secondary);
+            font-weight: 600;
+        }
+
+        /* Research Section */
+        .research-section {
+            background: white;
+        }
+
+        .research-card {
+            background: var(--elegant-gray);
+            border-radius: 20px;
+            padding: 3rem;
+            margin-bottom: 2rem;
+            border: 1px solid var(--border-light);
+        }
+
+        .research-step {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 2rem;
+            padding: 1.5rem;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+            border: 1px solid var(--border-light);
+        }
+
+        .research-number {
+            width: 40px;
+            height: 40px;
+            background: var(--flipkart-orange);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 700;
+            margin-right: 1.5rem;
+            flex-shrink: 0;
+        }
+
+        /* Conclusion */
+        .conclusion-section {
+            background: linear-gradient(135deg, var(--flipkart-blue) 0%, var(--flipkart-orange) 100%);
+            color: white;
+        }
+
+        .conclusion-card {
+            background: rgba(255,255,255,0.1);
+            border-radius: 20px;
+            padding: 3rem;
+            backdrop-filter: blur(10px);
+        }
+
+        /* Back Button */
+        .back-btn {
+            position: fixed;
+            top: 100px;
+            left: 20px;
+            background: var(--flipkart-orange);
+            color: white;
+            border: none;
+            padding: 1rem;
+            border-radius: 50%;
+            width: 60px;
+            height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            transition: all 0.3s ease;
+            z-index: 1000;
+        }
+
+        .back-btn:hover {
+            transform: scale(1.1);
+            color: white;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .project-title {
+                font-size: 2.5rem;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+
+            .impact-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .back-btn {
+                top: 80px;
+                left: 10px;
+                width: 50px;
+                height: 50px;
+            }
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .fade-in-up {
+            animation: fadeInUp 0.6s ease-out;
+        }
+    </style>
+</head>
+<body>
+    <!-- Back Button -->
+    <a href="index.html" class="back-btn" title="Back to Portfolio">
+        <i class="fas fa-arrow-left"></i>
+    </a>
+
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-light fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">
+                <i class="fas fa-code me-2"></i>Varsha Tolani
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="#problem">Problem</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#solution">Solution</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#ui">UI Design</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#impact">Impact</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Project Hero -->
+    <section class="project-hero">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-8 mx-auto text-center project-hero-content">
+                    <h1 class="project-title" data-aos="fade-up">Coin Manager Onboarding Automation</h1>
+                    <p class="project-subtitle" data-aos="fade-up" data-aos-delay="200">
+                        Web-based automation tool for streamlined client onboarding in Flipkart's SuperCoins ecosystem
+                    </p>
+                    <div class="project-meta" data-aos="fade-up" data-aos-delay="400">
+                        <span class="meta-item"><i class="fas fa-calendar me-2"></i>Duration: 2 months</span>
+                        <span class="meta-item"><i class="fas fa-users me-2"></i>Team: Loyalty</span>
+                        <span class="meta-item"><i class="fas fa-tag me-2"></i>Domain: SuperCoins</span>
+                        <span class="meta-item"><i class="fas fa-code me-2"></i>Tech: Python, Flask</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Problem Statement -->
+    <section id="problem" class="section problem-section">
+        <div class="container">
+            <h2 class="section-title" data-aos="fade-up">Problem Statement</h2>
+            <p class="section-subtitle" data-aos="fade-up" data-aos-delay="200">
+                Understanding the challenges faced by on-call teams in the manual onboarding process
+            </p>
+
+            <div class="row">
+                <div class="col-lg-8 mx-auto">
+                    <div class="problem-card" data-aos="fade-up">
+                        <div class="problem-icon">
+                            <i class="fas fa-exclamation-triangle"></i>
+                        </div>
+                        <h3>Manual Onboarding Bottleneck</h3>
+                        <p class="mb-4">
+                            On-call engineers at Flipkart's Loyalty team were spending <strong>15-20 minutes</strong> 
+                            manually executing <strong>6 different API calls</strong> to onboard new clients/partners 
+                            to the Coin Manager system. This process was:
+                        </p>
+                        <ul class="list-unstyled">
+                            <li><i class="fas fa-clock text-danger me-2"></i><strong>Time-intensive:</strong> 15-20 minutes per onboarding</li>
+                            <li><i class="fas fa-exclamation-triangle text-warning me-2"></i><strong>Error-prone:</strong> Manual API execution led to inconsistencies</li>
+                            <li><i class="fas fa-repeat text-info me-2"></i><strong>Repetitive:</strong> Same process repeated multiple times daily</li>
+                            <li><i class="fas fa-users text-primary me-2"></i><strong>High frequency:</strong> Very frequent process for on-call teams</li>
+                            <li><i class="fas fa-moon text-warning me-2"></i><strong>Midnight interventions:</strong> On-call had to wake up at midnight to run all APIs and test them manually</li>
+                            <li><i class="fas fa-key text-danger me-2"></i><strong>Manual OAuth:</strong> Manual token generation for each API call</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Solution -->
+    <section id="solution" class="section">
+        <div class="container">
+            <h2 class="section-title" data-aos="fade-up">Solution Design</h2>
+            <p class="section-subtitle" data-aos="fade-up" data-aos-delay="200">
+                Automated web-based UI that transforms the entire onboarding process
+            </p>
+
+            <div class="row">
+                <div class="col-lg-8 mx-auto">
+                    <div class="solution-card" data-aos="fade-up">
+                        <div class="solution-icon">
+                            <i class="fas fa-lightbulb"></i>
+                        </div>
+                        <h3>Automated Web Interface</h3>
+                        <p class="mb-4">
+                            Created an <strong>automated web-based UI</strong> that transforms the entire onboarding 
+                            process into a <strong>single-click operation</strong>:
+                        </p>
+                        <ul class="list-unstyled">
+                            <li><i class="fas fa-check-circle text-success me-2"></i><strong>Single Python file</strong> with auto-dependency management (requests, flask, urllib3)</li>
+                            <li><i class="fas fa-check-circle text-success me-2"></i><strong>Automated API orchestration</strong> - 6 APIs: Partner creation, Partner activation, Merchant creation, Merchant activation, Wallet creation, Wallet activation</li>
+                            <li><i class="fas fa-check-circle text-success me-2"></i><strong>OAuth 2.0 automation</strong> - automatic token generation with client credentials grant</li>
+                            <li><i class="fas fa-check-circle text-success me-2"></i><strong>Multi-environment support</strong> - production, playground, preprod with different API roots and client IDs</li>
+                            <li><i class="fas fa-check-circle text-success me-2"></i><strong>Real-time progress tracking</strong> with step-by-step feedback</li>
+                            <li><i class="fas fa-check-circle text-success me-2"></i><strong>Comprehensive error handling</strong> with detailed logging and recovery</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Before After Comparison -->
+    <section class="section comparison-section">
+        <div class="container">
+            <h2 class="section-title text-center" data-aos="fade-up">Before vs After</h2>
+            <p class="section-subtitle text-center" data-aos="fade-up" data-aos-delay="200">
+                Visual comparison of the transformation achieved
+            </p>
+
+            <div class="row">
+                <div class="col-lg-6">
+                    <div class="comparison-card" data-aos="fade-up">
+                        <div class="comparison-icon before-icon">
+                            <i class="fas fa-times-circle"></i>
+                        </div>
+                        <h3 class="comparison-title">Before: Manual Process</h3>
+                        <ul class="list-unstyled">
+                            <li><i class="fas fa-clock text-danger me-2"></i>15-20 minutes per onboarding</li>
+                            <li><i class="fas fa-hand-paper text-warning me-2"></i>6 manual API calls</li>
+                            <li><i class="fas fa-exclamation-triangle text-danger me-2"></i>High error rate</li>
+                            <li><i class="fas fa-users text-primary me-2"></i>On-call bandwidth intensive</li>
+                            <li><i class="fas fa-repeat text-info me-2"></i>Repetitive manual work</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <div class="comparison-card" data-aos="fade-up" data-aos-delay="200">
+                        <div class="comparison-icon after-icon">
+                            <i class="fas fa-check-circle"></i>
+                        </div>
+                        <h3 class="comparison-title">After: Automated Process</h3>
+                        <ul class="list-unstyled">
+                            <li><i class="fas fa-clock text-success me-2"></i>1-2 minutes per onboarding</li>
+                            <li><i class="fas fa-mouse-pointer text-success me-2"></i>Single click operation</li>
+                            <li><i class="fas fa-shield-alt text-success me-2"></i>Near-zero error rate</li>
+                            <li><i class="fas fa-users text-success me-2"></i>90% bandwidth reduction</li>
+                            <li><i class="fas fa-rocket text-success me-2"></i>Automated workflow</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Technical Diagrams -->
+    <section class="section diagram-section">
+        <div class="container">
+            <h2 class="section-title" data-aos="fade-up">Technical Implementation</h2>
+            <p class="section-subtitle" data-aos="fade-up" data-aos-delay="200">
+                Detailed technical diagrams showing the API orchestration and workflow
+            </p>
+
+            <div class="row">
+                <div class="col-lg-6">
+                    <div class="diagram-card" data-aos="fade-up">
+                        <h3 class="diagram-title">Before: Manual API Execution</h3>
+                        <div class="diagram-content">
+                            <div class="api-step error">
+                                <strong>Step 1:</strong> Manual OAuth 2.0 Token Generation
+                                <br>• Execute POST /oauth/token manually
+                                <br>• Copy token from response
+                            </div>
+                            <div class="api-step error">
+                                <strong>Step 2:</strong> Manual Partner Creation
+                                <br>• Execute POST /admin/partners manually
+                                <br>• Copy partner ID from response
+                            </div>
+                            <div class="api-step error">
+                                <strong>Step 3:</strong> Manual Partner Activation
+                                <br>• Execute PUT /admin/partners/{id}/activate
+                                <br>• Verify activation status
+                            </div>
+                            <div class="api-step error">
+                                <strong>Step 4:</strong> Manual Merchant Creation
+                                <br>• Execute POST /admin/merchants manually
+                                <br>• Copy merchant ID from response
+                            </div>
+                            <div class="api-step error">
+                                <strong>Step 5:</strong> Manual Merchant Activation
+                                <br>• Execute PUT /admin/merchants/{id}/activate
+                                <br>• Verify activation status
+                            </div>
+                            <div class="api-step error">
+                                <strong>Step 6:</strong> Manual Wallet Creation
+                                <br>• Execute POST /admin/wallets manually
+                                <br>• Copy wallet ID from response
+                            </div>
+                            <div class="api-step error">
+                                <strong>Step 7:</strong> Manual Wallet Activation
+                                <br>• Execute PUT /admin/wallets/{id}/activate
+                                <br>• Verify activation status
+                            </div>
+                            <div style="margin-top: 1rem; padding: 1rem; background: #fff3cd; border-radius: 5px; border-left: 4px solid #ffc107;">
+                                <strong>Total Time:</strong> 15-20 minutes<br>
+                                <strong>Error Risk:</strong> High<br>
+                                <strong>Manual Steps:</strong> 7 separate API calls
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <div class="diagram-card" data-aos="fade-up" data-aos-delay="200">
+                        <h3 class="diagram-title">After: Automated API Orchestration</h3>
+                        <div class="diagram-content">
+                            <div class="api-step success">
+                                <strong>Step 1:</strong> User Input & Validation
+                                <br>• Fill web form with client details
+                                <br>• Auto-validation of inputs
+                            </div>
+                            <div class="api-step success">
+                                <strong>Step 2:</strong> Automated OAuth 2.0 Token Generation
+                                <br>• Background API call with client_credentials grant
+                                <br>• Automatic token management with target_client_id
+                            </div>
+                            <div class="api-step success">
+                                <strong>Step 3:</strong> Automated Partner Creation & Activation
+                                <br>• POST /partners with clientMetaData (allowedIps, authenticationType, publicKey)
+                                <br>• PUT /partners/{id} to activate with isActive: true
+                            </div>
+                            <div class="api-step success">
+                                <strong>Step 4:</strong> Automated Merchant Creation & Activation
+                                <br>• POST /merchants with validTill and partnerId
+                                <br>• PUT /merchants/{id} to activate with isActive: true
+                            </div>
+                            <div class="api-step success">
+                                <strong>Step 5:</strong> Automated Wallet Creation & Activation
+                                <br>• POST /merchants/{merchantId}/wallet with walletType, fragmentCount, coinCreditLimit
+                                <br>• PUT /merchants/{merchantId}/wallet/{walletId} to activate
+                            </div>
+                            <div class="api-step success">
+                                <strong>Step 6:</strong> Results Display
+                                <br>• Comprehensive results summary
+                                <br>• All entity IDs and statuses
+                            </div>
+                            <div style="margin-top: 1rem; padding: 1rem; background: #d1edff; border-radius: 5px; border-left: 4px solid #007bff;">
+                                <strong>Total Time:</strong> 1-2 minutes<br>
+                                <strong>Error Risk:</strong> Near-zero<br>
+                                <strong>User Steps:</strong> Single form submission
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Screenshots -->
+    <section class="section screenshot-section">
+        <div class="container">
+            <h2 class="section-title" data-aos="fade-up">Application Screenshots</h2>
+            <p class="section-subtitle" data-aos="fade-up" data-aos-delay="200">
+                Visual representation of the user interface and workflow
+            </p>
+
+            <div class="row">
+                <div class="col-lg-6">
+                    <div class="screenshot-card" data-aos="fade-up">
+                        <h4><i class="fas fa-desktop me-2"></i>Main Interface</h4>
+                        <div class="screenshot-placeholder">
+                            <iframe src="main-interface.html" style="width: 100%; height: 400px; border: none; border-radius: 10px;"></iframe>
+                        </div>
+                        <p class="text-muted">User-friendly form with auto-fill capabilities and real-time validation</p>
+                        <div class="ui-preview mt-3">
+                            <strong>Key Features:</strong><br>
+                            • Environment selection (Playground/Production)<br>
+                            • Partner type selection<br>
+                            • Auto-populated fields from Client ID<br>
+                            • Wallet configuration options<br>
+                            • External partner settings
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <div class="screenshot-card" data-aos="fade-up" data-aos-delay="200">
+                        <h4><i class="fas fa-tasks me-2"></i>Progress Tracking</h4>
+                        <div class="screenshot-placeholder">
+                            <iframe src="progress-tracking.html" style="width: 100%; height: 400px; border: none; border-radius: 10px;"></iframe>
+                        </div>
+                        <p class="text-muted">Visual progress tracking with step-by-step status updates</p>
+                        <div class="ui-preview mt-3">
+                            <strong>Progress Steps:</strong><br>
+                            • Generate Token ✓<br>
+                            • Create Partner ✓<br>
+                            • Activate Partner ✓<br>
+                            • Create Merchant ✓<br>
+                            • Activate Merchant ✓<br>
+                            • Create Wallet ✓<br>
+                            • Activate Wallet ✓
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row mt-4">
+                <div class="col-lg-12">
+                    <div class="screenshot-card" data-aos="fade-up">
+                        <h4><i class="fas fa-check-double me-2"></i>Onboarding Results</h4>
+                        <div class="screenshot-placeholder">
+                            <iframe src="onboarding-results.html" style="width: 100%; height: 500px; border: none; border-radius: 10px;"></iframe>
+                        </div>
+                        <p class="text-muted">Complete results summary with all entity IDs and statuses</p>
+                        <div class="ui-preview mt-3">
+                            <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 1rem;">
+                                <div style="background: white; padding: 1rem; border-radius: 5px;">
+                                    <strong>Partner Details:</strong><br>
+                                    Partner ID: PART25071712311233458CERC<br>
+                                    Name: Varshax<br>
+                                    Client ID: Varshax<br>
+                                    Status: Active
+                                </div>
+                                <div style="background: white; padding: 1rem; border-radius: 5px;">
+                                    <strong>Merchant Details:</strong><br>
+                                    Merchant ID: MERCH250717123113168WLHUC<br>
+                                    Name: Varshax_merchant<br>
+                                    Partner ID: PART250717123112334SHCARC<br>
+                                    Status: Active
+                                </div>
+                                <div style="background: white; padding: 1rem; border-radius: 5px;">
+                                    <strong>Wallet Details:</strong><br>
+                                    Wallet ID: WALL25071712311374502PJIU<br>
+                                    Name: Varshax_merchantWallet<br>
+                                    Type: POSTPAID_ON_ISSUANCE<br>
+                                    Status: Active
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Technical Details -->
+    <section class="section tech-section">
+        <div class="container">
+            <h2 class="section-title" data-aos="fade-up">Technical Architecture</h2>
+            <p class="section-subtitle" data-aos="fade-up" data-aos-delay="200">
+                Comprehensive technical implementation and architecture details
+            </p>
+
+            <div class="row">
+                <div class="col-lg-4">
+                    <div class="tech-card" data-aos="fade-up">
+                        <div class="tech-icon">
+                            <i class="fas fa-code"></i>
+                        </div>
+                        <h4>Technology Stack</h4>
+                        <ul class="list-unstyled">
+                            <li><i class="fas fa-circle text-primary me-2"></i>Python 3.7+ (Single file deployment)</li>
+                            <li><i class="fas fa-circle text-primary me-2"></i>Flask Framework (Web UI)</li>
+                            <li><i class="fas fa-circle text-primary me-2"></i>Requests Library (HTTP API calls)</li>
+                            <li><i class="fas fa-circle text-primary me-2"></i>urllib3 (HTTP client)</li>
+                            <li><i class="fas fa-circle text-primary me-2"></i>OAuth 2.0 (Client Credentials Grant)</li>
+                            <li><i class="fas fa-circle text-primary me-2"></i>Bootstrap 5 (Responsive UI)</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="col-lg-4">
+                    <div class="tech-card" data-aos="fade-up" data-aos-delay="200">
+                        <div class="tech-icon">
+                            <i class="fas fa-cogs"></i>
+                        </div>
+                        <h4>Key Features</h4>
+                        <ul class="list-unstyled">
+                            <li><i class="fas fa-circle text-primary me-2"></i>Auto-dependency management (requests, flask, urllib3)</li>
+                            <li><i class="fas fa-circle text-primary me-2"></i>Multi-environment support (production, playground, preprod)</li>
+                            <li><i class="fas fa-circle text-primary me-2"></i>Real-time progress tracking with step-by-step feedback</li>
+                            <li><i class="fas fa-circle text-primary me-2"></i>Comprehensive error handling with detailed logging</li>
+                            <li><i class="fas fa-circle text-primary me-2"></i>Production safety features with environment warnings</li>
+                            <li><i class="fas fa-circle text-primary me-2"></i>Single-file deployment with zero setup requirements</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="col-lg-4">
+                    <div class="tech-card" data-aos="fade-up" data-aos-delay="400">
+                        <div class="tech-icon">
+                            <i class="fas fa-shield-alt"></i>
+                        </div>
+                        <h4>Security & Safety</h4>
+                        <ul class="list-unstyled">
+                            <li><i class="fas fa-circle text-primary me-2"></i>OAuth 2.0 authentication</li>
+                            <li><i class="fas fa-circle text-primary me-2"></i>Environment isolation</li>
+                            <li><i class="fas fa-circle text-primary me-2"></i>Input validation</li>
+                            <li><i class="fas fa-circle text-primary me-2"></i>Error recovery</li>
+                            <li><i class="fas fa-circle text-primary me-2"></i>Production warnings</li>
+                            <li><i class="fas fa-circle text-primary me-2"></i>Audit logging</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Impact Metrics -->
+    <section id="impact" class="section impact-section">
+        <div class="container">
+            <h2 class="section-title" data-aos="fade-up">Impact & Results</h2>
+            <p class="section-subtitle" data-aos="fade-up" data-aos-delay="200">
+                Measurable improvements and business impact achieved
+            </p>
+
+            <div class="impact-grid">
+                <div class="impact-card" data-aos="fade-up">
+                    <div class="impact-value">90%</div>
+                    <div class="impact-label">Time Reduction</div>
+                    <p class="text-muted mt-2">From 15-20 minutes to 1-2 minutes</p>
+                </div>
+                <div class="impact-card" data-aos="fade-up" data-aos-delay="200">
+                    <div class="impact-value">90%</div>
+                    <div class="impact-label">Bandwidth Reduction</div>
+                    <p class="text-muted mt-2">Significantly reduced on-call workload</p>
+                </div>
+                <div class="impact-card" data-aos="fade-up" data-aos-delay="400">
+                    <div class="impact-value">100%</div>
+                    <div class="impact-label">Error Elimination</div>
+                    <p class="text-muted mt-2">Automated process eliminates manual errors</p>
+                </div>
+                <div class="impact-card" data-aos="fade-up" data-aos-delay="600">
+                    <div class="impact-value">6 APIs</div>
+                    <div class="impact-label">Automated</div>
+                    <p class="text-muted mt-2">Complete API orchestration in background</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+
+    <!-- Conclusion -->
+    <section class="section conclusion-section">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-8 mx-auto">
+                    <div class="conclusion-card" data-aos="fade-up">
+                        <h2 class="text-center mb-4"><i class="fas fa-trophy me-2"></i>Conclusion</h2>
+                        <p class="lead text-center mb-4">
+                            This project demonstrates the power of automation in solving real-world business problems. 
+                            By transforming a 15-20 minute manual process into a 1-2 minute automated operation, 
+                            we achieved significant improvements in efficiency, accuracy, and user experience.
+                        </p>
+                        <div class="row text-center">
+                            <div class="col-md-4">
+                                <h4>Technical Excellence</h4>
+                                <p>Modern architecture with comprehensive error handling and security features</p>
+                            </div>
+                            <div class="col-md-4">
+                                <h4>Business Impact</h4>
+                                <p>90% time reduction and significant cost savings through automation</p>
+                            </div>
+                            <div class="col-md-4">
+                                <h4>User Experience</h4>
+                                <p>Intuitive interface with real-time feedback and zero setup requirements</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- AOS Animation -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    
+    <script>
+        // Initialize AOS
+        AOS.init({
+            duration: 1000,
+            once: true,
+            offset: 100
+        });
+
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Add scroll effect to navbar
+        window.addEventListener('scroll', function() {
+            const navbar = document.querySelector('.navbar');
+            if (window.scrollY > 100) {
+                navbar.style.background = 'rgba(255, 255, 255, 0.98)';
+                navbar.style.boxShadow = '0 2px 20px rgba(0,0,0,0.15)';
+            } else {
+                navbar.style.background = 'rgba(255, 255, 255, 0.95)';
+                navbar.style.boxShadow = '0 2px 20px rgba(0,0,0,0.1)';
+            }
+        });
+    </script>
+</body>
+</html> 

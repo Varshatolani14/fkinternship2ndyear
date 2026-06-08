@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Database Schema ER Diagram</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 20px;
+            background: linear-gradient(135deg, #f5f7fa, #c3cfe2);
+            color: #2c3e50;
+        }
+        .diagram-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+        .diagram-header {
+            background: linear-gradient(135deg, #ec4899, #8b5cf6);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+        .diagram-header h1 {
+            margin: 0 0 10px 0;
+            font-size: 2rem;
+            font-weight: 600;
+        }
+        .diagram-header p {
+            margin: 0;
+            opacity: 0.9;
+            font-size: 1.1rem;
+        }
+        .diagram-content {
+            padding: 40px;
+        }
+        .schema-diagram {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+        }
+        .table-box {
+            background: #f8f9fa;
+            border: 2px solid #dee2e6;
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+        .table-name {
+            font-weight: 600;
+            font-size: 1.2rem;
+            color: #2c3e50;
+            border-bottom: 2px solid #2874f0;
+            padding-bottom: 10px;
+            margin-bottom: 15px;
+            text-align: center;
+        }
+        .column {
+            font-family: 'Courier New', monospace;
+            font-size: 0.9rem;
+            margin: 5px 0;
+            color: #495057;
+            padding: 3px 0;
+        }
+        .primary-key {
+            font-weight: 600;
+            color: #dc3545;
+        }
+        .foreign-key {
+            color: #007bff;
+        }
+        .relationship {
+            text-align: center;
+            font-size: 1.5rem;
+            color: #2874f0;
+            margin: 20px 0;
+        }
+        .index-info {
+            background: linear-gradient(135deg, #ff9f00, #f59e0b);
+            color: white;
+            border-radius: 10px;
+            padding: 20px;
+            margin-top: 30px;
+        }
+        .index-title {
+            font-weight: 600;
+            font-size: 1.1rem;
+            margin-bottom: 15px;
+        }
+        .index-item {
+            font-family: 'Courier New', monospace;
+            font-size: 0.9rem;
+            margin: 5px 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="diagram-container">
+        <div class="diagram-header">
+            <h1><i class="fas fa-database"></i> Database Schema ER Diagram</h1>
+            <p>Entity Relationship Diagram for Lockin Alerting Service</p>
+        </div>
+        <div class="diagram-content">
+            <div class="schema-diagram">
+                <div class="table-box">
+                    <div class="table-name">hosts</div>
+                    <div class="column primary-key">id VARCHAR(36) PRIMARY KEY</div>
+                    <div class="column">name VARCHAR(255) NOT NULL UNIQUE</div>
+                    <div class="column">description TEXT</div>
+                    <div class="column">type VARCHAR(50) NOT NULL</div>
+                    <div class="column">configuration TEXT</div>
+                    <div class="column">is_active BOOLEAN DEFAULT TRUE</div>
+                    <div class="column">created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP</div>
+                    <div class="column">updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP</div>
+                    <div class="column">created_by VARCHAR(255)</div>
+                    <div class="column">updated_by VARCHAR(255)</div>
+                </div>
+                
+                <div class="table-box">
+                    <div class="table-name">policies</div>
+                    <div class="column primary-key">id VARCHAR(36) PRIMARY KEY</div>
+                    <div class="column foreign-key">host_id VARCHAR(36) NOT NULL</div>
+                    <div class="column">name VARCHAR(255) NOT NULL UNIQUE</div>
+                    <div class="column">description TEXT</div>
+                    <div class="column">policy_type VARCHAR(50) NOT NULL</div>
+                    <div class="column">host_type VARCHAR(50) NOT NULL</div>
+                    <div class="column">executable_details TEXT</div>
+                    <div class="column">threshold BIGINT</div>
+                    <div class="column">alert_trigger_count INTEGER</div>
+                    <div class="column">cron_expression VARCHAR(255)</div>
+                    <div class="column">failure_message TEXT</div>
+                    <div class="column">oncall_emails TEXT</div>
+                    <div class="column">is_active BOOLEAN DEFAULT TRUE</div>
+                    <div class="column">rundeck_job_id VARCHAR(255)</div>
+                    <div class="column">created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP</div>
+                    <div class="column">updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP</div>
+                    <div class="column">created_by VARCHAR(255)</div>
+                    <div class="column">updated_by VARCHAR(255)</div>
+                </div>
+                
+                <div class="table-box">
+                    <div class="table-name">policy_executions</div>
+                    <div class="column primary-key">id VARCHAR(36) PRIMARY KEY</div>
+                    <div class="column foreign-key">policy_id VARCHAR(36) NOT NULL</div>
+                    <div class="column">execution_status VARCHAR(50) NOT NULL</div>
+                    <div class="column">execution_result BIGINT</div>
+                    <div class="column">execution_time_ms INTEGER</div>
+                    <div class="column">error_message TEXT</div>
+                    <div class="column">alert_sent BOOLEAN DEFAULT FALSE</div>
+                    <div class="column">rundeck_execution_id VARCHAR(255)</div>
+                    <div class="column">executed_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP</div>
+                </div>
+            </div>
+            
+            <div class="relationship">
+                <i class="fas fa-arrow-right"></i> Foreign Key Relationships
+            </div>
+            
+            <div style="text-align: center; margin: 20px 0; font-size: 1.1rem; color: #495057;">
+                <strong>policies.host_id</strong> → <strong>hosts.id</strong><br>
+                <strong>policy_executions.policy_id</strong> → <strong>policies.id</strong>
+            </div>
+            
+            <div class="index-info">
+                <div class="index-title">
+                    <i class="fas fa-search"></i> Database Indexes
+                </div>
+                <div class="index-item">idx_hosts_type ON hosts(type)</div>
+                <div class="index-item">idx_hosts_is_active ON hosts(is_active)</div>
+                <div class="index-item">idx_policies_host_id ON policies(host_id)</div>
+                <div class="index-item">idx_policies_policy_type ON policies(policy_type)</div>
+                <div class="index-item">idx_policies_is_active ON policies(is_active)</div>
+                <div class="index-item">idx_policy_executions_policy_id ON policy_executions(policy_id)</div>
+                <div class="index-item">idx_policy_executions_executed_at ON policy_executions(executed_at)</div>
+                <div class="index-item">idx_policy_executions_status ON policy_executions(execution_status)</div>
+            </div>
+        </div>
+    </div>
+</body>
+</html> 

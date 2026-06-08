@@ -1,0 +1,1000 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Varsha Tolani - Portfolio | Flipkart Loyalty Team</title>
+    
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- AOS Animation -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    
+    <style>
+        :root {
+            --flipkart-orange: #ff9f00;
+            --flipkart-blue: #2874f0;
+            --flipkart-dark: #172337;
+            --flipkart-light: #f1f3f6;
+            --flipkart-white: #ffffff;
+            --flipkart-gray: #666666;
+            --success-green: #388e3c;
+            --warning-orange: #ff9800;
+            --danger-red: #d32f2f;
+            --elegant-gray: #f8f9fa;
+            --text-primary: #2c3e50;
+            --text-secondary: #6c757d;
+            --border-light: #e9ecef;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            line-height: 1.6;
+            color: var(--text-primary);
+            background-color: var(--flipkart-white);
+            overflow-x: hidden;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--elegant-gray);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--flipkart-blue);
+            border-radius: 3px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--flipkart-orange);
+        }
+
+        /* Header Styles */
+        .header {
+            background: linear-gradient(135deg, var(--flipkart-blue) 0%, var(--flipkart-orange) 100%);
+            color: white;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="grain" width="100" height="100" patternUnits="userSpaceOnUse"><circle cx="50" cy="50" r="1" fill="white" opacity="0.1"/></pattern></defs><rect width="100" height="100" fill="url(%23grain)"/></svg>');
+            opacity: 0.2;
+        }
+
+        .header-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        .flipkart-logo {
+            width: 120px;
+            height: auto;
+            margin-bottom: 2rem;
+        }
+
+        .hero-title {
+            font-size: 4.5rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+            background: linear-gradient(45deg, #fff, #f0f0f0);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero-subtitle {
+            font-size: 1.6rem;
+            font-weight: 400;
+            opacity: 0.9;
+            margin-bottom: 2rem;
+        }
+
+        .hero-description {
+            font-size: 1.2rem;
+            opacity: 0.8;
+            margin-bottom: 3rem;
+            max-width: 700px;
+        }
+
+        /* Navigation */
+        .navbar {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+            box-shadow: 0 2px 20px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+        }
+
+        .navbar-brand {
+            font-weight: 800;
+            color: var(--flipkart-blue) !important;
+            font-size: 1.5rem;
+        }
+
+        .nav-link {
+            font-weight: 600;
+            color: var(--text-primary) !important;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .nav-link:hover {
+            color: var(--flipkart-orange) !important;
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--flipkart-orange);
+            transition: width 0.3s ease;
+        }
+
+        .nav-link:hover::after {
+            width: 100%;
+        }
+
+        /* Section Styles */
+        .section {
+            padding: 6rem 0;
+        }
+
+        .section-title {
+            font-size: 3.2rem;
+            font-weight: 800;
+            text-align: center;
+            margin-bottom: 1rem;
+            color: var(--text-primary);
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: linear-gradient(135deg, var(--flipkart-blue), var(--flipkart-orange));
+            border-radius: 2px;
+        }
+
+        .section-subtitle {
+            font-size: 1.4rem;
+            text-align: center;
+            color: var(--text-secondary);
+            margin-bottom: 4rem;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* Project Cards */
+        .project-card {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.08);
+            overflow: hidden;
+            transition: all 0.4s ease;
+            margin-bottom: 3rem;
+            position: relative;
+            cursor: pointer;
+            border: 1px solid var(--border-light);
+        }
+
+        .project-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 60px rgba(0,0,0,0.12);
+        }
+
+        .project-header {
+            background: linear-gradient(135deg, var(--flipkart-blue) 0%, var(--flipkart-orange) 100%);
+            color: white;
+            padding: 3rem 2rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .project-header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="grain" width="100" height="100" patternUnits="userSpaceOnUse"><circle cx="50" cy="50" r="1" fill="white" opacity="0.1"/></pattern></defs><rect width="100" height="100" fill="url(%23grain)"/></svg>');
+            opacity: 0.2;
+        }
+
+        .project-number {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            font-size: 3.5rem;
+            font-weight: 800;
+            opacity: 0.3;
+        }
+
+        .project-title {
+            font-size: 2.2rem;
+            font-weight: 800;
+            margin-bottom: 0.5rem;
+            position: relative;
+            z-index: 2;
+        }
+
+        .project-subtitle {
+            font-size: 1.1rem;
+            opacity: 0.9;
+            position: relative;
+            z-index: 2;
+        }
+
+        .project-body {
+            padding: 3rem 2rem;
+        }
+
+        .project-description {
+            font-size: 1.2rem;
+            line-height: 1.8;
+            color: var(--text-secondary);
+            margin-bottom: 2rem;
+        }
+
+        .metrics-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .metric-card {
+            background: var(--elegant-gray);
+            padding: 2rem;
+            border-radius: 15px;
+            text-align: center;
+            border: 1px solid var(--border-light);
+            transition: all 0.3s ease;
+        }
+
+        .metric-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        .metric-value {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: var(--flipkart-blue);
+            margin-bottom: 0.5rem;
+        }
+
+        .metric-label {
+            font-size: 1rem;
+            color: var(--text-secondary);
+            font-weight: 600;
+        }
+
+        .tech-stack {
+            margin-bottom: 2rem;
+        }
+
+        .tech-tag {
+            display: inline-block;
+            background: var(--elegant-gray);
+            color: var(--text-primary);
+            padding: 0.75rem 1.5rem;
+            border-radius: 25px;
+            margin: 0.5rem;
+            font-size: 1rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            border: 1px solid var(--border-light);
+        }
+
+        .tech-tag:hover {
+            background: var(--flipkart-orange);
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        .btn-flipkart {
+            background: linear-gradient(135deg, var(--flipkart-blue) 0%, var(--flipkart-orange) 100%);
+            color: white;
+            border: none;
+            padding: 1rem 2.5rem;
+            border-radius: 25px;
+            font-weight: 700;
+            text-decoration: none;
+            display: inline-block;
+            transition: all 0.3s ease;
+            font-size: 1.1rem;
+        }
+
+        .btn-flipkart:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 35px rgba(40, 116, 240, 0.4);
+            color: white;
+        }
+
+        /* Video Section */
+        .video-section {
+            background: var(--elegant-gray);
+            padding: 6rem 0;
+        }
+
+        .video-container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.1);
+            border: 1px solid var(--border-light);
+        }
+
+        .video-placeholder {
+            background: linear-gradient(135deg, var(--flipkart-blue) 0%, var(--flipkart-orange) 100%);
+            color: white;
+            padding: 5rem 3rem;
+            text-align: center;
+            position: relative;
+        }
+
+        .video-placeholder::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="grain" width="100" height="100" patternUnits="userSpaceOnUse"><circle cx="50" cy="50" r="1" fill="white" opacity="0.1"/></pattern></defs><rect width="100" height="100" fill="url(%23grain)"/></svg>');
+            opacity: 0.2;
+        }
+
+        .play-icon {
+            font-size: 5rem;
+            margin-bottom: 2rem;
+            position: relative;
+            z-index: 2;
+            transition: all 0.3s ease;
+        }
+
+        .play-icon:hover {
+            transform: scale(1.1);
+        }
+
+        .video-title {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            position: relative;
+            z-index: 2;
+        }
+
+        .video-description {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            position: relative;
+            z-index: 2;
+            max-width: 500px;
+            margin: 0 auto;
+        }
+
+        /* Footer */
+        .footer {
+            background: var(--text-primary);
+            color: white;
+            padding: 4rem 0;
+            text-align: center;
+        }
+
+        .social-links {
+            margin-top: 2rem;
+        }
+
+        .social-link {
+            display: inline-block;
+            width: 60px;
+            height: 60px;
+            background: var(--flipkart-orange);
+            color: white;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 60px;
+            margin: 0 0.75rem;
+            transition: all 0.3s ease;
+            font-size: 1.5rem;
+        }
+
+        .social-link:hover {
+            transform: translateY(-5px) scale(1.1);
+            color: white;
+            box-shadow: 0 10px 25px rgba(255, 159, 0, 0.4);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .hero-title {
+                font-size: 3rem;
+            }
+
+            .section-title {
+                font-size: 2.5rem;
+            }
+
+            .project-title {
+                font-size: 1.8rem;
+            }
+
+            .metrics-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Loading Animation */
+        .loading {
+            display: inline-block;
+            width: 30px;
+            height: 30px;
+            border: 4px solid rgba(255,255,255,.3);
+            border-radius: 50%;
+            border-top-color: #fff;
+            animation: spin 1s ease-in-out infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* Floating Animation */
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .floating {
+            animation: float 3s ease-in-out infinite;
+        }
+
+        /* Pulse Animation */
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+
+        .pulse {
+            animation: pulse 2s ease-in-out infinite;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-light fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="#">
+                <i class="fas fa-code me-2"></i>Varsha Tolani
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="#home">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#projects">Projects</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#video">Video</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Header -->
+    <section id="home" class="header">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-8 mx-auto text-center header-content">
+                    <div style="width: 280px; height: 70px; margin: 0 auto 2rem auto; display: flex; align-items: center; justify-content: flex-start; padding: 0;">
+                        <span style="color: #2874f0; font-weight: bold; font-size: 40px; font-style: italic; font-family: Arial, sans-serif;">Flipkart</span>
+                        <div style="position: relative; width: 50px; height: 50px; margin-left: 8px;">
+                            <div style="width: 38px; height: 28px; background: #ff9f00; border-radius: 5px; position: absolute; top: 12px; left: 0;"></div>
+                            <div style="width: 20px; height: 12px; border: 2px solid #ffffff; border-bottom: none; border-radius: 12px 12px 0 0; position: absolute; top: 0; left: 6px;"></div>
+                            <span style="position: absolute; top: 18px; left: 12px; color: #2874f0; font-weight: bold; font-size: 20px; font-family: Arial, sans-serif;">f</span>
+                        </div>
+                    </div>
+                    <h1 class="hero-title" data-aos="fade-up" data-aos-duration="1000">Varsha Tolani</h1>
+                    <p class="hero-subtitle" data-aos="fade-up" data-aos-duration="1000" data-aos-delay="200">Flipkart Runway Intern | Flipkart Loyalty Team</p>
+                    <a href="#projects" class="btn btn-light btn-lg px-5 py-3 pulse" data-aos="fade-up" data-aos-duration="1000" data-aos-delay="600">
+                        <i class="fas fa-rocket me-2"></i>Explore Projects
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="section">
+        <div class="container">
+            <h2 class="section-title" data-aos="fade-up">Featured Projects</h2>
+            <p class="section-subtitle" data-aos="fade-up" data-aos-delay="200">
+                Innovative solutions that drive business impact and operational efficiency
+            </p>
+
+            <!-- Project 1: Lokin-watcher -->
+            <div class="project-card" data-aos="fade-up" data-aos-duration="800" onclick="window.location.href='project1.html'">
+                <div class="project-header">
+                    <div class="project-number">01</div>
+                    <h3 class="project-title">
+                        <i class="fas fa-bell me-2"></i>
+                        Lokin-watcher: The Alerting Service
+                    </h3>
+                    <p class="project-subtitle">Flipkart Loyalty Team | Alerting & Monitoring</p>
+                </div>
+                <div class="project-body">
+                    <div class="row">
+                        <div class="col-lg-8">
+                            <p class="project-description">
+                                A comprehensive query-based alerting system that automates monitoring and notification for archival jobs, 
+                                preventing database space issues and ensuring operational excellence. Features strategy patterns, 
+                                automated scheduling, and proactive alerting mechanisms.
+                            </p>
+                            
+                            <div class="metrics-grid">
+                                <div class="metric-card">
+                                    <div class="metric-value">90%</div>
+                                    <div class="metric-label">Monitoring Reduction</div>
+                                </div>
+                                <div class="metric-card">
+                                    <div class="metric-value">24/7</div>
+                                    <div class="metric-label">Automated Alerting</div>
+                                </div>
+                                <div class="metric-card">
+                                    <div class="metric-value">1000+</div>
+                                    <div class="metric-label">Policies Supported</div>
+                                </div>
+                                <div class="metric-card">
+                                    <div class="metric-value">5min</div>
+                                    <div class="metric-label">Alert Response</div>
+                                </div>
+                            </div>
+
+                            <div class="tech-stack">
+                                <h5><i class="fas fa-code me-2"></i>Technology Stack</h5>
+                                <span class="tech-tag">Java 17</span>
+                                <span class="tech-tag">Spring Boot</span>
+                                <span class="tech-tag">MySQL</span>
+                                <span class="tech-tag">JOOQ</span>
+                                <span class="tech-tag">Rundeck</span>
+                                <span class="tech-tag">AlertZ</span>
+                            </div>
+                        </div>
+                        <div class="col-lg-4">
+                            <div class="card">
+                                <div class="card-body">
+                                    <h6><i class="fas fa-cogs me-2"></i>Key Features</h6>
+                                    <ul class="list-unstyled">
+                                        <li><i class="fas fa-circle text-primary me-2"></i>Strategy pattern implementation</li>
+                                        <li><i class="fas fa-circle text-primary me-2"></i>Automated job scheduling</li>
+                                        <li><i class="fas fa-circle text-primary me-2"></i>Database connection validation</li>
+                                        <li><i class="fas fa-circle text-primary me-2"></i>Real-time alerting system</li>
+                                        <li><i class="fas fa-circle text-primary me-2"></i>Comprehensive execution tracking</li>
+                                        <li><i class="fas fa-circle text-primary me-2"></i>Scalable microservices architecture</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="text-center mt-4">
+                        <a href="project1.html" class="btn-flipkart me-3">
+                            <i class="fas fa-eye me-2"></i>View Details
+                        </a>
+                        <a href="#" class="btn btn-outline-primary">
+                            <i class="fas fa-play me-2"></i>Live Demo
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Project 2: Coin Manager Onboarding -->
+            <div class="project-card" data-aos="fade-up" data-aos-duration="800" data-aos-delay="200" onclick="window.location.href='project2.html'">
+                <div class="project-header">
+                    <div class="project-number">02</div>
+                    <h3 class="project-title">
+                        <i class="fas fa-coins me-2"></i>
+                        Coin Manager Onboarding Automation
+                    </h3>
+                    <p class="project-subtitle">Flipkart Loyalty Team | SuperCoins Domain</p>
+                </div>
+                <div class="project-body">
+                    <div class="row">
+                        <div class="col-lg-8">
+                            <p class="project-description">
+                                Automated the manual onboarding process for new clients/partners to Coin Manager, 
+                                transforming a 15-20 minute manual process into a 1-2 minute automated operation. 
+                                This solution reduced on-call workload by 90% and eliminated manual errors through 
+                                intelligent API orchestration and modern web interface.
+                            </p>
+                            
+                            <div class="metrics-grid">
+                                <div class="metric-card">
+                                    <div class="metric-value">90%</div>
+                                    <div class="metric-label">Time Reduction</div>
+                                </div>
+                                <div class="metric-card">
+                                    <div class="metric-value">90%</div>
+                                    <div class="metric-label">Bandwidth Reduction</div>
+                                </div>
+                                <div class="metric-card">
+                                    <div class="metric-value">6 APIs</div>
+                                    <div class="metric-label">Automated</div>
+                                </div>
+                                <div class="metric-card">
+                                    <div class="metric-value">100%</div>
+                                    <div class="metric-label">Error Elimination</div>
+                                </div>
+                            </div>
+
+                            <div class="tech-stack">
+                                <h5><i class="fas fa-code me-2"></i>Technology Stack</h5>
+                                <span class="tech-tag">Python</span>
+                                <span class="tech-tag">Flask</span>
+                                <span class="tech-tag">Bootstrap 5</span>
+                                <span class="tech-tag">OAuth 2.0</span>
+                                <span class="tech-tag">REST APIs</span>
+                                <span class="tech-tag">JavaScript</span>
+                            </div>
+                        </div>
+                        <div class="col-lg-4">
+                            <div class="card">
+                                <div class="card-body">
+                                    <h6><i class="fas fa-cogs me-2"></i>Key Features</h6>
+                                    <ul class="list-unstyled">
+                                        <li><i class="fas fa-circle text-primary me-2"></i>Multi-environment support</li>
+                                        <li><i class="fas fa-circle text-primary me-2"></i>OAuth 2.0 authentication</li>
+                                        <li><i class="fas fa-circle text-primary me-2"></i>Comprehensive error handling</li>
+                                        <li><i class="fas fa-circle text-primary me-2"></i>Responsive web interface</li>
+                                        <li><i class="fas fa-circle text-primary me-2"></i>API orchestration</li>
+                                        <li><i class="fas fa-circle text-primary me-2"></i>Progress visualization</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="text-center mt-4">
+                        <a href="project2.html" class="btn-flipkart me-3">
+                            <i class="fas fa-eye me-2"></i>View Details
+                        </a>
+                        <a href="#" class="btn btn-outline-primary">
+                            <i class="fas fa-play me-2"></i>Live Demo
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Project 3: CNC NFR Evaluation -->
+            <div class="project-card" data-aos="fade-up" data-aos-duration="800" data-aos-delay="400" onclick="window.location.href='project3.html'">
+                <div class="project-header">
+                    <div class="project-number">03</div>
+                    <h3 class="project-title">
+                        <i class="fas fa-chart-line me-2"></i>
+                        CNC NFR Evaluation & Analysis
+                    </h3>
+                    <p class="project-subtitle">Flipkart Loyalty Team | Performance Testing & Analysis</p>
+                </div>
+                <div class="project-body">
+                    <div class="row">
+                        <div class="col-lg-8">
+                            <p class="project-description">
+                                Comprehensive Non-Functional Requirements evaluation for CNC 2.0 service with performance testing, 
+                                resource utilization analysis, and supercoins integration. Conducted multiple test runs with 
+                                varying loads to identify optimal performance characteristics and scalability limits.
+                            </p>
+                            
+                            <div class="metrics-grid">
+                                <div class="metric-card">
+                                    <div class="metric-value">765.6</div>
+                                    <div class="metric-label">RPS Achieved</div>
+                                </div>
+                                <div class="metric-card">
+                                    <div class="metric-value">0%</div>
+                                    <div class="metric-label">Failure Rate</div>
+                                </div>
+                                <div class="metric-card">
+                                    <div class="metric-value">100</div>
+                                    <div class="metric-label">Max Users</div>
+                                </div>
+                                <div class="metric-card">
+                                    <div class="metric-value">3</div>
+                                    <div class="metric-label">Test Scenarios</div>
+                                </div>
+                            </div>
+
+                            <div class="tech-stack">
+                                <h5><i class="fas fa-code me-2"></i>Technology Stack</h5>
+                                <span class="tech-tag">Locust</span>
+                                <span class="tech-tag">Grafana</span>
+                                <span class="tech-tag">Kubernetes</span>
+                                <span class="tech-tag">Prometheus</span>
+                                <span class="tech-tag">Alertz</span>
+                                <span class="tech-tag">Google Drive</span>
+                            </div>
+                        </div>
+                        <div class="col-lg-4">
+                            <div class="card">
+                                <div class="card-body">
+                                    <h6><i class="fas fa-cogs me-2"></i>Key Features</h6>
+                                    <ul class="list-unstyled">
+                                        <li><i class="fas fa-circle text-primary me-2"></i>Multiple test scenarios (10, 20, 100 users)</li>
+                                        <li><i class="fas fa-circle text-primary me-2"></i>Real-time performance monitoring</li>
+                                        <li><i class="fas fa-circle text-primary me-2"></i>CPU usage and throttling analysis</li>
+                                        <li><i class="fas fa-circle text-primary me-2"></i>Memory utilization tracking</li>
+                                        <li><i class="fas fa-circle text-primary me-2"></i>Cluster resource management</li>
+                                        <li><i class="fas fa-circle text-primary me-2"></i>Comprehensive NFR reporting</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="text-center mt-4">
+                        <a href="project3.html" class="btn-flipkart me-3">
+                            <i class="fas fa-eye me-2"></i>View Details
+                        </a>
+                        <a href="#" class="btn btn-outline-primary">
+                            <i class="fas fa-play me-2"></i>Live Demo
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Project 4: Email/SMTP Integration -->
+            <div class="project-card" data-aos="fade-up" data-aos-duration="800" data-aos-delay="500" onclick="window.location.href='project4.html'">
+                <div class="project-header">
+                    <div class="project-number">04</div>
+                    <h3 class="project-title">
+                        <i class="fas fa-envelope me-2"></i>
+                        Email/SMTP Integration
+                    </h3>
+                    <p class="project-subtitle">Flipkart Loyalty Team | Lockin Archival Manager</p>
+                </div>
+                <div class="project-body">
+                    <div class="row">
+                        <div class="col-lg-8">
+                            <p class="project-description">
+                                Integrated email functionality using SMTP protocol into the lockin-archival-manager service. 
+                                Implemented automated email sending from one email to another for alerts, enhancing the 
+                                archival management system with reliable notification capabilities.
+                            </p>
+                            
+                            <div class="metrics-grid">
+                                <div class="metric-card">
+                                    <div class="metric-value">100%</div>
+                                    <div class="metric-label">Email Delivery</div>
+                                </div>
+                                <div class="metric-card">
+                                    <div class="metric-value">SMTP</div>
+                                    <div class="metric-label">Protocol Used</div>
+                                </div>
+                                <div class="metric-card">
+                                    <div class="metric-value">Auto</div>
+                                    <div class="metric-label">Email Sending</div>
+                                </div>
+                                <div class="metric-card">
+                                    <div class="metric-value">Alert</div>
+                                    <div class="metric-label">System Type</div>
+                                </div>
+                            </div>
+
+                            <div class="tech-stack">
+                                <h5><i class="fas fa-code me-2"></i>Technology Stack</h5>
+                                <span class="tech-tag">Java</span>
+                                <span class="tech-tag">Spring Boot</span>
+                                <span class="tech-tag">SMTP</span>
+                                <span class="tech-tag">Email Integration</span>
+                                <span class="tech-tag">Lockin Service</span>
+                            </div>
+                        </div>
+                        <div class="col-lg-4">
+                            <div class="card">
+                                <div class="card-body">
+                                    <h6><i class="fas fa-cogs me-2"></i>Key Features</h6>
+                                    <ul class="list-unstyled">
+                                        <li><i class="fas fa-circle text-primary me-2"></i>SMTP protocol implementation</li>
+                                        <li><i class="fas fa-circle text-primary me-2"></i>Automated email sending</li>
+                                        <li><i class="fas fa-circle text-primary me-2"></i>Email alerting system</li>
+                                        <li><i class="fas fa-circle text-primary me-2"></i>Template-based emails</li>
+                                        <li><i class="fas fa-circle text-primary me-2"></i>Error handling & retry</li>
+                                        <li><i class="fas fa-circle text-primary me-2"></i>Archival manager integration</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="text-center mt-4">
+                        <a href="project4.html" class="btn-flipkart me-3">
+                            <i class="fas fa-eye me-2"></i>View Details
+                        </a>
+                        <a href="#" class="btn btn-outline-primary">
+                            <i class="fas fa-play me-2"></i>Live Demo
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Other Projects Section -->
+            <div class="row mt-5">
+                <div class="col-12">
+                    <h3 class="text-center mb-4" data-aos="fade-up">Other Projects</h3>
+                    <div class="row">
+                        <div class="col-md-6" data-aos="fade-up" data-aos-delay="200">
+                            <div class="card h-100">
+                                <div class="card-body text-center">
+                                    <i class="fas fa-plus fa-3x text-muted mb-3"></i>
+                                    <h5>More Projects Coming Soon</h5>
+                                    <p class="text-muted">Working on exciting new solutions for Flipkart's ecosystem</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6" data-aos="fade-up" data-aos-delay="400">
+                            <div class="card h-100">
+                                <div class="card-body text-center">
+                                    <i class="fas fa-rocket fa-3x text-muted mb-3"></i>
+                                    <h5>Innovation Pipeline</h5>
+                                    <p class="text-muted">Exploring cutting-edge technologies and methodologies</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Video Section -->
+    <section id="video" class="video-section">
+        <div class="container">
+            <h2 class="section-title" data-aos="fade-up">Project Walkthrough</h2>
+            <p class="section-subtitle" data-aos="fade-up" data-aos-delay="200">
+                Detailed explanation of projects and technical implementations
+            </p>
+            
+            <div class="video-container" data-aos="fade-up" data-aos-duration="800">
+                <div class="video-placeholder">
+                    <i class="fas fa-play-circle play-icon"></i>
+                    <h3 class="video-title">Project Presentation Video</h3>
+                    <p class="video-description">
+                        Watch me explain the technical implementation, business impact, and key features of my projects. 
+                        Get insights into the problem-solving approach and innovative solutions developed.
+                    </p>
+                    <button class="btn btn-light btn-lg mt-4" onclick="loadVideo()">
+                        <i class="fas fa-play me-2"></i>Load Video
+                    </button>
+                </div>
+                <div id="videoPlayer" style="display: none;">
+                    <!-- Video will be loaded here -->
+                    <iframe id="videoFrame" width="100%" height="500" frameborder="0" allowfullscreen></iframe>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-8 mx-auto text-center">
+                    <h4>Varsha Tolani</h4>
+                    <p>Flipkart Runway Intern | Flipkart Loyalty Team</p>
+                    <p style="color: white;">varsha.tolani@flipkart.com</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- AOS Animation -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    
+    <script>
+        // Initialize AOS
+        AOS.init({
+            duration: 1000,
+            once: true,
+            offset: 100
+        });
+
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Video loading function
+        function loadVideo() {
+            const videoPlaceholder = document.querySelector('.video-placeholder');
+            const videoPlayer = document.getElementById('videoPlayer');
+            const videoFrame = document.getElementById('videoFrame');
+            
+            // Show loading state
+            videoPlaceholder.innerHTML = '<div class="loading"></div><p>Loading video...</p>';
+            
+            // Simulate video loading (replace with actual video URL)
+            setTimeout(() => {
+                // Replace this with your actual video URL from Google Drive or other platform
+                videoFrame.src = 'https://drive.google.com/file/d/YOUR_VIDEO_ID/preview';
+                videoPlaceholder.style.display = 'none';
+                videoPlayer.style.display = 'block';
+            }, 2000);
+        }
+
+        // Add scroll effect to navbar
+        window.addEventListener('scroll', function() {
+            const navbar = document.querySelector('.navbar');
+            if (window.scrollY > 100) {
+                navbar.style.background = 'rgba(255, 255, 255, 0.98)';
+                navbar.style.boxShadow = '0 2px 20px rgba(0,0,0,0.15)';
+            } else {
+                navbar.style.background = 'rgba(255, 255, 255, 0.95)';
+                navbar.style.boxShadow = '0 2px 20px rgba(0,0,0,0.1)';
+            }
+        });
+
+        // Add hover effects to project cards
+        document.querySelectorAll('.project-card').forEach(card => {
+            card.addEventListener('mouseenter', function() {
+                this.style.transform = 'translateY(-10px)';
+            });
+            
+            card.addEventListener('mouseleave', function() {
+                this.style.transform = 'translateY(0)';
+            });
+        });
+    </script>
+</body>
+</html> 

@@ -1,0 +1,83 @@
+PROJECT 3: CNC NFR EVALUATION & ANALYSIS
+==========================================
+INTERNSHIP PRESENTATION SLIDES
+
+SLIDE 1: PROJECT OVERVIEW
+-------------------------
+Title: CNC NFR Evaluation & Analysis
+Subtitle: Performance Testing & Bottleneck Analysis for SuperCoins Service
+
+• Comprehensive Non-Functional Requirements (NFR) evaluation for CNC service
+• Performance testing and bottleneck identification for SuperCoins calculation
+• Load testing with varying user scenarios (10, 20, 100 users)
+• Real-time monitoring and metrics collection
+• Performance optimization recommendations and analysis
+
+Duration: 2 months | Team: Loyalty | Domain: SuperCoins
+Tech Stack: Locust, Grafana, Kubernetes, Prometheus, AlertZ
+
+SLIDE 2: PROBLEM STATEMENT & SOLUTION
+--------------------------------------
+Title: Performance Evaluation Requirements
+
+Business Problem:
+• Need for comprehensive performance evaluation of CNC service
+• CNC service is critical for SuperCoins calculation and user experience
+• No systematic approach to identify performance bottlenecks
+• Lack of performance baseline and optimization opportunities
+• Need to ensure service scalability under varying load conditions
+
+Technical Challenges:
+• Performance testing across different user load scenarios
+• Real-time monitoring and metrics collection
+• Bottleneck identification and analysis
+• Performance optimization recommendations
+• Scalability assessment for production deployment
+
+Solution Approach:
+• Performance Testing Framework with Locust for load testing
+• Real-time monitoring with Grafana dashboards
+• Container orchestration with Kubernetes for scalable deployment
+• Metrics collection with Prometheus for performance data
+• Alerting system with AlertZ for performance threshold monitoring
+
+SLIDE 3: TECHNICAL IMPLEMENTATION & RESULTS
+--------------------------------------------
+Title: Performance Analysis & Optimization
+
+Test Scenarios & Results:
+• **10 Users Test:** Baseline performance evaluation
+  - RPS achieved: [Specific metrics from your testing]
+  - CPU usage: [Specific metrics]
+  - Memory usage: [Specific metrics]
+
+• **20 Users Test:** Moderate load testing
+  - RPS achieved: [Specific metrics from your testing]
+  - CPU usage: [Specific metrics]
+  - Memory usage: [Specific metrics]
+
+• **100 Users Test:** High load testing
+  - RPS achieved: [Specific metrics from your testing]
+  - CPU usage: [Specific metrics]
+  - Memory usage: [Specific metrics]
+
+Key Findings:
+• Identified performance bottlenecks in [specific areas]
+• CPU utilization patterns under different load conditions
+• Memory usage optimization opportunities
+• Response time analysis and optimization recommendations
+• Scalability assessment for production deployment
+
+Business Impact:
+• Comprehensive performance evaluation of CNC service
+• Identified performance bottlenecks and optimization opportunities
+• Enhanced service reliability and scalability
+• Improved user experience through performance optimization
+• Production-ready performance recommendations
+
+Technical Excellence:
+• Implemented comprehensive load testing framework
+• Real-time monitoring and alerting capabilities
+• Performance metrics collection and analysis
+• Container orchestration for scalable testing
+• Production-ready performance evaluation methodology 

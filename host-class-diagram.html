@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Host Management Class Diagram</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 20px;
+            background: linear-gradient(135deg, #f5f7fa, #c3cfe2);
+            color: #2c3e50;
+        }
+        .diagram-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+        .diagram-header {
+            background: linear-gradient(135deg, #ec4899, #8b5cf6);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+        .diagram-header h1 {
+            margin: 0 0 10px 0;
+            font-size: 2rem;
+            font-weight: 600;
+        }
+        .diagram-header p {
+            margin: 0;
+            opacity: 0.9;
+            font-size: 1.1rem;
+        }
+        .diagram-content {
+            padding: 40px;
+        }
+        .class-diagram {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 30px;
+        }
+        .class-box {
+            background: #f8f9fa;
+            border: 2px solid #dee2e6;
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+        .class-name {
+            font-weight: 600;
+            font-size: 1.2rem;
+            color: #2c3e50;
+            border-bottom: 2px solid #2874f0;
+            padding-bottom: 10px;
+            margin-bottom: 15px;
+        }
+        .class-attributes {
+            margin-bottom: 15px;
+        }
+        .attribute {
+            font-family: 'Courier New', monospace;
+            font-size: 0.9rem;
+            margin: 5px 0;
+            color: #495057;
+        }
+        .class-methods {
+            border-top: 1px solid #dee2e6;
+            padding-top: 15px;
+        }
+        .method {
+            font-family: 'Courier New', monospace;
+            font-size: 0.9rem;
+            margin: 5px 0;
+            color: #495057;
+        }
+        .relationship {
+            text-align: center;
+            font-size: 1.5rem;
+            color: #2874f0;
+            margin: 20px 0;
+        }
+        .enum-box {
+            background: linear-gradient(135deg, #ff9f00, #f59e0b);
+            color: white;
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+        .enum-name {
+            font-weight: 600;
+            font-size: 1.2rem;
+            border-bottom: 2px solid white;
+            padding-bottom: 10px;
+            margin-bottom: 15px;
+        }
+        .enum-value {
+            font-family: 'Courier New', monospace;
+            font-size: 0.9rem;
+            margin: 5px 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="diagram-container">
+        <div class="diagram-header">
+            <h1><i class="fas fa-sitemap"></i> Host Management Class Diagram</h1>
+            <p>Host Model and Related Classes</p>
+        </div>
+        <div class="diagram-content">
+            <div class="class-diagram">
+                <div class="class-box">
+                    <div class="class-name">Host</div>
+                    <div class="class-attributes">
+                        <div class="attribute">- id: String</div>
+                        <div class="attribute">- name: String</div>
+                        <div class="attribute">- description: String</div>
+                        <div class="attribute">- type: HostType</div>
+                        <div class="attribute">- configuration: String</div>
+                        <div class="attribute">- isActive: boolean</div>
+                        <div class="attribute">- createdAt: LocalDateTime</div>
+                        <div class="attribute">- updatedAt: LocalDateTime</div>
+                        <div class="attribute">- createdBy: String</div>
+                        <div class="attribute">- updatedBy: String</div>
+                    </div>
+                    <div class="class-methods">
+                        <div class="method">+ validateConnection(): boolean</div>
+                        <div class="method">+ getConnectionDetails(): Map&lt;String, Object&gt;</div>
+                    </div>
+                </div>
+                
+                <div class="enum-box">
+                    <div class="enum-name">HostType</div>
+                    <div class="enum-value">DATABASE</div>
+                    <div class="enum-value">VIRTUAL_MACHINE</div>
+                    <div class="enum-value">JAVA_APPLICATION</div>
+                </div>
+                
+                <div class="class-box">
+                    <div class="class-name">HostStrategy</div>
+                    <div class="class-methods">
+                        <div class="method">+ validateConfiguration(): boolean</div>
+                        <div class="method">+ testConnection(): boolean</div>
+                        <div class="method">+ getConfigurationSchema(): Map&lt;String, Object&gt;</div>
+                        <div class="method">+ serialize(): String</div>
+                        <div class="method">+ deserialize(config: String): void</div>
+                    </div>
+                </div>
+                
+                <div class="class-box">
+                    <div class="class-name">DatabaseHostStrategy</div>
+                    <div class="class-attributes">
+                        <div class="attribute">- hostname: String</div>
+                        <div class="attribute">- port: int</div>
+                        <div class="attribute">- username: String</div>
+                        <div class="attribute">- password: String</div>
+                        <div class="attribute">- databaseName: String</div>
+                        <div class="attribute">- dbType: String</div>
+                        <div class="attribute">- connectionUrl: String</div>
+                    </div>
+                    <div class="class-methods">
+                        <div class="method">+ validateConfiguration(): boolean</div>
+                        <div class="method">+ testConnection(): boolean</div>
+                        <div class="method">+ getConnection(): Connection</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="relationship">
+                <i class="fas fa-arrow-right"></i> implements
+            </div>
+            
+            <div class="class-box">
+                <div class="class-name">CreateHostRequest</div>
+                <div class="class-attributes">
+                    <div class="attribute">- name: String</div>
+                    <div class="attribute">- description: String</div>
+                    <div class="attribute">- type: HostType</div>
+                    <div class="attribute">- configuration: String</div>
+                </div>
+            </div>
+            
+            <div class="class-box">
+                <div class="class-name">UpdateHostRequest</div>
+                <div class="class-attributes">
+                    <div class="attribute">- name: String</div>
+                    <div class="attribute">- description: String</div>
+                    <div class="attribute">- configuration: String</div>
+                    <div class="attribute">- isActive: boolean</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html> 

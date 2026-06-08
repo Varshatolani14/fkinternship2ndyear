@@ -1,0 +1,138 @@
+PROJECT 2: COIN MANAGER ONBOARDING AUTOMATION
+==============================================
+INTERNSHIP PRESENTATION SLIDES
+
+SLIDE 1: PROJECT OVERVIEW
+-------------------------
+Title: Coin Manager Onboarding Automation
+Subtitle: Streamlining Partner Onboarding Process
+
+• Automated UI tool for onboarding external partners to Coin Manager
+• Reduces manual API execution from 15-20 minutes to 1-2 minutes
+• 90% bandwidth reduction for on-call tasks
+• Single-click onboarding with automated API orchestration
+• Real-time progress tracking and result validation
+
+Duration: 2 months | Team: Loyalty | Domain: SuperCoins
+Tech Stack: Python, Flask, Requests, OAuth 2.0, Auto-dependency Management
+
+SLIDE 2: PROBLEM STATEMENT
+--------------------------
+Title: Manual Onboarding Process Challenges
+
+Business Problem:
+• On-call team manually executes 6 sequential APIs for each partner onboarding
+• Process involves creating Partner, Merchant, and Wallet entities
+• Manual payload creation and API testing required
+• On-call had to wake up at midnight to run all APIs and test them manually
+• Frequent process causing operational inefficiencies
+
+Technical Challenges:
+• Complex OAuth 2.0 token generation for API authentication
+• Sequential API dependencies (Partner → Merchant → Wallet)
+• Manual payload creation for each API call
+• No centralized tool for managing the onboarding process
+• Error handling and validation required at each step
+
+Impact:
+• 15-20 minutes per onboarding request
+• High operational overhead for on-call team
+• Risk of manual errors in API execution
+• Delayed partner onboarding affecting business operations
+
+SLIDE 3: SOLUTION APPROACH
+---------------------------
+Title: Automated UI-Based Solution
+
+Architecture Design:
+• Single-page Flask web application
+• OAuth 2.0 client credentials flow for authentication
+• Sequential API orchestration with error handling
+• Real-time progress tracking and validation
+• Auto-dependency management for seamless deployment
+
+Key Components:
+• Flask web server with RESTful endpoints
+• OAuth token generation service
+• API orchestration engine
+• Progress tracking system
+• Result validation and display
+
+Environment Support:
+• Production, Playground, and Preprod environments
+• Configurable API endpoints and client credentials
+• Environment-specific validation and testing
+
+SLIDE 4: TECHNICAL IMPLEMENTATION
+---------------------------------
+Title: Core Technical Components
+
+API Orchestration Flow:
+1. OAuth Token Generation (Client Credentials Grant)
+2. Create Partner API with validation
+3. Activate Partner API
+4. Create Merchant API with partner reference
+5. Activate Merchant API
+6. Create Wallet API with merchant reference
+7. Activate Wallet API
+
+Key Features:
+• Automatic dependency checking and installation
+• Single command deployment: `python3 cm_onboarding_automation_ui.py`
+• Real-time progress tracking with status updates
+• Comprehensive error handling and validation
+• Production-ready with environment configurations
+
+Technology Stack:
+• Python 3.x with Flask web framework
+• Requests library for HTTP API calls
+• OAuth 2.0 for secure authentication
+• Auto-dependency management for seamless setup
+
+SLIDE 5: SOLUTION IMPACT & RESULTS
+-----------------------------------
+Title: Dramatic Operational Improvements
+
+Performance Metrics:
+• Time Reduction: 15-20 minutes → 1-2 minutes (90% reduction)
+• Bandwidth Reduction: 90% decrease in on-call task load
+• Error Reduction: Automated validation eliminates manual errors
+• Efficiency Gain: Single-click operation vs. manual API execution
+
+Business Impact:
+• Faster partner onboarding enabling quicker business expansion
+• Reduced on-call workload allowing focus on critical issues
+• Improved operational efficiency for Loyalty team
+• Enhanced partner experience with streamlined onboarding
+
+Technical Achievements:
+• Successfully implemented OAuth 2.0 integration
+• Built robust API orchestration with error handling
+• Created user-friendly web interface
+• Achieved production-ready deployment with auto-dependency management
+
+SLIDE 6: CONCLUSION & FUTURE ENHANCEMENTS
+------------------------------------------
+Title: Project Success & Next Steps
+
+Project Success:
+• Successfully automated manual onboarding process
+• Achieved 90% operational efficiency improvement
+• Built production-ready tool with comprehensive error handling
+• Enhanced on-call team productivity and satisfaction
+• Streamlined partner onboarding experience
+
+Technical Excellence:
+• Implemented secure OAuth 2.0 authentication
+• Created robust API orchestration system
+• Built intuitive web interface with real-time tracking
+• Achieved seamless deployment with auto-dependency management
+• Maintained high code quality and error handling
+
+Future Enhancements:
+• Integration with additional Coin Manager APIs
+• Enhanced monitoring and logging capabilities
+• Multi-environment deployment automation
+• Integration with CI/CD pipelines
+• Advanced analytics and reporting features
+• Support for additional partner types and configurations 

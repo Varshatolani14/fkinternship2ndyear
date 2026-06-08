@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Policy Creation Flow</title>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            margin: 0;
+            padding: 20px;
+            background: #f8f9fa;
+        }
+        .diagram-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+        .diagram-header {
+            background: linear-gradient(135deg, #2874f0, #1e40af);
+            color: white;
+            padding: 20px;
+            text-align: center;
+        }
+        .diagram-content {
+            padding: 40px;
+        }
+        .flow-container {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+        .step {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 10px;
+            border: 2px solid #e9ecef;
+        }
+        .step-number {
+            background: #388e3c;
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            flex-shrink: 0;
+        }
+        .step-content {
+            flex: 1;
+        }
+        .step-title {
+            font-weight: 600;
+            font-size: 1.1rem;
+            color: #2c3e50;
+            margin-bottom: 5px;
+        }
+        .step-description {
+            color: #6c757d;
+            font-size: 0.9rem;
+        }
+        .arrow {
+            text-align: center;
+            font-size: 2rem;
+            color: #388e3c;
+            margin: 10px 0;
+        }
+        .rundeck-section {
+            background: linear-gradient(135deg, #ff9f00, #f59e0b);
+            color: white;
+            border-radius: 10px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+        .success-path {
+            background: linear-gradient(135deg, #6b7280, #4b5563);
+            color: white;
+            border-radius: 10px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+        .error-path {
+            background: linear-gradient(135deg, #ef4444, #dc2626);
+            color: white;
+            border-radius: 10px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+        .decision-point {
+            background: linear-gradient(135deg, #ec4899, #8b5cf6);
+            color: white;
+            border-radius: 10px;
+            padding: 20px;
+            margin: 20px 0;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <div class="diagram-container">
+        <div class="diagram-header">
+            <h1><i class="fas fa-cogs"></i> Policy Creation Flow</h1>
+            <p>Step-by-step sequence for policy creation with Rundeck integration</p>
+        </div>
+        <div class="diagram-content">
+            <div class="flow-container">
+                <div class="step">
+                    <div class="step-number">1</div>
+                    <div class="step-content">
+                        <div class="step-title">Client Request</div>
+                        <div class="step-description">POST /api/policies with CreatePolicyRequest containing policy details</div>
+                    </div>
+                </div>
+                
+                <div class="arrow">
+                    <i class="fas fa-arrow-down"></i>
+                </div>
+                
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <div class="step-content">
+                        <div class="step-title">Request Validation</div>
+                        <div class="step-description">Validate request parameters and required fields</div>
+                    </div>
+                </div>
+                
+                <div class="arrow">
+                    <i class="fas fa-arrow-down"></i>
+                </div>
+                
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <div class="step-content">
+                        <div class="step-title">Host Validation</div>
+                        <div class="step-description">Verify that the referenced host exists and is active</div>
+                    </div>
+                </div>
+                
+                <div class="arrow">
+                    <i class="fas fa-arrow-down"></i>
+                </div>
+                
+                <div class="step">
+                    <div class="step-number">4</div>
+                    <div class="step-content">
+                        <div class="step-title">Strategy Creation</div>
+                        <div class="step-description">Create appropriate PolicyStrategy based on policy type (DB_QUERY, etc.)</div>
+                    </div>
+                </div>
+                
+                <div class="arrow">
+                    <i class="fas fa-arrow-down"></i>
+                </div>
+                
+                <div class="step">
+                    <div class="step-number">5</div>
+                    <div class="step-content">
+                        <div class="step-title">Policy Validation</div>
+                        <div class="step-description">Validate policy configuration using strategy pattern</div>
+                    </div>
+                </div>
+                
+                <div class="arrow">
+                    <i class="fas fa-arrow-down"></i>
+                </div>
+                
+                <div class="step">
+                    <div class="step-number">6</div>
+                    <div class="step-content">
+                        <div class="step-title">Test Execution</div>
+                        <div class="step-description">Execute test query/script to validate policy functionality</div>
+                    </div>
+                </div>
+                
+                <div class="decision-point">
+                    <h3><i class="fas fa-question-circle"></i> Test Execution Result</h3>
+                    <p>Did the test execution pass?</p>
+                </div>
+                
+                <div class="error-path">
+                    <h4><i class="fas fa-times-circle"></i> Test Failed</h4>
+                    <p>Return 400 Bad Request with validation error details</p>
+                </div>
+                
+                <div class="success-path">
+                    <h4><i class="fas fa-check-circle"></i> Test Successful</h4>
+                    <div class="flow-container">
+                        <div class="step">
+                            <div class="step-number">7</div>
+                            <div class="step-content">
+                                <div class="step-title">Policy Entity Creation</div>
+                                <div class="step-description">Create Policy entity with generated ID and metadata</div>
+                            </div>
+                        </div>
+                        
+                        <div class="arrow">
+                            <i class="fas fa-arrow-down"></i>
+                        </div>
+                        
+                        <div class="step">
+                            <div class="step-number">8</div>
+                            <div class="step-content">
+                                <div class="step-title">Database Persistence</div>
+                                <div class="step-description">Save policy to database using JOOQ</div>
+                            </div>
+                        </div>
+                        
+                        <div class="arrow">
+                            <i class="fas fa-arrow-down"></i>
+                        </div>
+                        
+                        <div class="rundeck-section">
+                            <h3><i class="fas fa-clock"></i> Rundeck Integration</h3>
+                            <div class="flow-container">
+                                <div class="step">
+                                    <div class="step-number">9</div>
+                                    <div class="step-content">
+                                        <div class="step-title">Rundeck Job Creation</div>
+                                        <div class="step-description">Create Rundeck job for policy execution</div>
+                                    </div>
+                                </div>
+                                
+                                <div class="arrow">
+                                    <i class="fas fa-arrow-down"></i>
+                                </div>
+                                
+                                <div class="step">
+                                    <div class="step-number">10</div>
+                                    <div class="step-content">
+                                        <div class="step-title">Job Scheduling</div>
+                                        <div class="step-description">Schedule job with cron expression</div>
+                                    </div>
+                                </div>
+                                
+                                <div class="arrow">
+                                    <i class="fas fa-arrow-down"></i>
+                                </div>
+                                
+                                <div class="step">
+                                    <div class="step-number">11</div>
+                                    <div class="step-content">
+                                        <div class="step-title">Test Job Trigger</div>
+                                        <div class="step-description">Trigger job once to verify functionality</div>
+                                    </div>
+                                </div>
+                                
+                                <div class="arrow">
+                                    <i class="fas fa-arrow-down"></i>
+                                </div>
+                                
+                                <div class="step">
+                                    <div class="step-number">12</div>
+                                    <div class="step-content">
+                                        <div class="step-title">Update Policy</div>
+                                        <div class="step-description">Update policy with Rundeck job ID</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="arrow">
+                            <i class="fas fa-arrow-down"></i>
+                        </div>
+                        
+                        <div class="step">
+                            <div class="step-number">13</div>
+                            <div class="step-content">
+                                <div class="step-title">Response Building</div>
+                                <div class="step-description">Build PolicyResponse with created policy details</div>
+                            </div>
+                        </div>
+                        
+                        <div class="arrow">
+                            <i class="fas fa-arrow-down"></i>
+                        </div>
+                        
+                        <div class="step">
+                            <div class="step-number">14</div>
+                            <div class="step-content">
+                                <div class="step-title">Success Response</div>
+                                <div class="step-description">Return 200 OK with PolicyResponse</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html> 

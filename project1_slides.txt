@@ -1,0 +1,173 @@
+PROJECT 1: LOKIN-WATcher - THE ALERTING SERVICE OF LOCKIN
+============================================================
+INTERNSHIP PRESENTATION SLIDES
+
+SLIDE 1: PROJECT OVERVIEW
+-------------------------
+Title: Lokin-watcher: The Alerting Service of Lockin
+Subtitle: Automated Database Validation & Alerting System
+
+• Centralized service for automated database query validation and alerting
+• Automated scheduling and execution of database queries with threshold validation
+• Email-based alerting system for query breaches and failures
+• Host and policy management for database operations
+• Integration with Rundeck for job scheduling and execution
+
+Duration: 2 months | Team: Loyalty | Domain: SuperCoins
+Tech Stack: Java 17, Spring Boot 3.2.0, JOOQ, MySQL, Lombok
+
+SLIDE 2: PROBLEM STATEMENT
+--------------------------
+Title: Manual Database Validation & Alerting Challenges
+
+Business Problem:
+• Manual execution of database validation queries requiring constant monitoring
+• No automated system to validate query outputs against thresholds
+• Manual process to check if data is greater/lesser than expected values
+• Rundeck email functionality not working - no automated alerting for failures
+• Manual scheduling and execution of database queries is time-consuming and error-prone
+
+Technical Challenges:
+• Need to validate database query outputs automatically against defined thresholds
+• Manual process for running 50+ queries across multiple databases
+• No centralized system for managing database credentials and connections
+• Rundeck limitations: email alerts not functional, manual job creation required
+• Lack of automated alerting when query results breach thresholds
+
+Specific Use Case:
+• Database queries need to be executed and validated against thresholds
+• Example: Query output should be greater than X, if breached → send alert
+• Currently done manually: run query → check result → manually alert if needed
+• Need automated system: schedule query → validate threshold → auto-alert on breach
+
+Impact:
+• Manual intervention required for critical database validations
+• Risk of missing important alerts due to manual monitoring
+• Time-consuming process for managing multiple database queries
+• No automated alerting mechanism for operational issues
+
+SLIDE 3: SOLUTION APPROACH
+---------------------------
+Title: Automated Host & Policy Management System
+
+Architecture Design:
+• Host Management: Database connections with credentials and validation
+• Policy Management: Query definitions with thresholds and scheduling
+• Automated Scheduling: Integration with Rundeck for job execution
+• Alerting System: Email notifications for threshold breaches and failures
+• Centralized Management: Single system for all database operations
+
+Key Components:
+• Host: Database connection details (username, password, connection info)
+• Policy: Query definition with threshold, cron schedule, and alert settings
+• Automated Onboarding: System checks if host exists, if not → onboard automatically
+• Rundeck Integration: Automated job scheduling and execution
+• Email Alerting: Automated notifications for breaches and failures
+
+SLIDE 4: TECHNICAL IMPLEMENTATION
+---------------------------------
+Title: Core Technical Components
+
+Host Management:
+• Database host onboarding with proper credentials
+• Connection validation and testing
+• Support for multiple database types (MySQL, PostgreSQL, Oracle)
+• Secure credential management and storage
+
+Policy Management:
+• Query definition with executable details
+• Threshold configuration (greater than, less than, equals)
+• Cron schedule configuration for automated execution
+• Email alert configuration for breach notifications
+
+Automation Flow:
+1. Check if host (database) is onboarded
+2. If not onboarded → automatically onboard with credentials
+3. Create policy with query, threshold, schedule, and email
+4. Schedule job on Rundeck via API
+5. Execute query and validate against threshold
+6. Send email alert if threshold is breached
+
+SLIDE 5: HOST MANAGEMENT SYSTEM
+-------------------------------
+Title: Comprehensive Database Host Management
+
+Host Types Supported:
+• DATABASE: MySQL, PostgreSQL, Oracle connections
+• VIRTUAL_MACHINE: SSH-based VM monitoring
+• JAVA_APPLICATION: Application health checks
+
+Host Features:
+• Connection validation and testing
+• Configuration management with JSON storage
+• Active/inactive status tracking
+• Audit trail with creation and update timestamps
+• Strategy pattern for host-specific operations
+
+Database Schema:
+• hosts table with id, name, type, configuration, is_active
+• Support for different connection parameters per host type
+• Secure credential management
+
+SLIDE 6: POLICY MANAGEMENT SYSTEM
+---------------------------------
+Title: Flexible Policy Framework
+
+Policy Types:
+• DB_QUERY: Execute database queries with threshold validation
+• BASH_SCRIPT: Run shell scripts on hosts
+• PYTHON_SCRIPT: Execute Python scripts
+• API_CALL: Make HTTP API calls
+
+Policy Features:
+• Executable details stored as JSON for flexibility
+• Configurable thresholds for success/failure criteria
+• Cron expression support for scheduling
+• Custom failure messages
+• On-call email notification system
+• Rundeck job integration for execution
+
+SLIDE 7: RESULTS & IMPACT
+--------------------------
+Title: Business Impact & Achievements
+
+Key Achievements:
+• Automated database query validation and alerting
+• Eliminated manual monitoring of database queries
+• Centralized host and policy management system
+• Automated policy execution with scheduling
+• Standardized approach for different host types
+• Comprehensive monitoring and alerting capabilities
+
+Technical Excellence:
+• Type-safe database operations with JOOQ
+• Flexible policy framework supporting multiple execution types
+• Strategy pattern implementation for extensibility
+• Comprehensive error handling and logging
+• Production-ready with MySQL integration
+• RESTful API design following best practices
+
+SLIDE 8: CONCLUSION & FUTURE WORK
+---------------------------------
+Title: Project Summary & Next Steps
+
+Project Success:
+• Successfully implemented automated database validation system
+• Achieved automated policy execution and alerting
+• Established centralized host and policy management
+• Enhanced operational efficiency for on-call teams
+• Built production-ready service with robust architecture
+
+Technical Highlights:
+• Implemented Strategy and Factory design patterns
+• Used JOOQ for type-safe database operations
+• Created flexible policy framework with multiple execution types
+• Built comprehensive RESTful API with proper error handling
+• Integrated with MySQL database for persistent storage
+
+Future Enhancements:
+• Integration with additional monitoring tools
+• Advanced scheduling capabilities
+• Enhanced notification systems
+• Performance optimization for large-scale deployments
+• Integration with additional host types and policy types 
